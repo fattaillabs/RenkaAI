@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="commission-factory-verification" content="2096bbbdcbc742cab9772949a6879bbf" />
-    <title>Renka — True 3D Face Analyzer | Real-mm Face Measurement, Attractiveness Report & Beauty Simulator</title>
+    <title>Renka: 3D Face Analyzer and Face Shape Measurement App</title>
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
@@ -20,12 +20,12 @@
     <link rel="alternate" hreflang="th" href="https://fattaillabs.com/RenkaAI/th/">
     <link rel="alternate" hreflang="x-default" href="https://fattaillabs.com/RenkaAI/">
 
-    <meta name="description" content="Renka measures your face in real millimeters with TrueScale technology. Face shape analysis, golden-ratio & symmetry attractiveness reports, a plastic-surgery simulator and puffiness tracking — all on-device. Your photos never leave your phone.">
+    <meta name="description" content="Measure your face in real millimeters with TrueScale 3D. Face shape, golden ratio and symmetry reports plus a beauty simulator. Measurement runs on your phone.">
     <meta name="keywords" content="렌카, Renka, 얼굴 크기 측정, 얼굴 실측, 얼굴형 분석, 얼굴형 테스트, 매력도 테스트, 황금비율, 좌우대칭, 성형 시뮬레이션, 붓기 관리, 뷰티 앱, TrueScale, face measurement app, face analyzer, golden ratio face, face symmetry, beauty simulator">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Renka">
     <meta property="og:title" content="Renka — True 3D Face Analyzer">
-    <meta property="og:description" content="Real-mm face measurement with TrueScale. Face shape, golden ratio & symmetry reports, and a beauty simulator — all on-device.">
+    <meta property="og:description" content="Real-mm face measurement with TrueScale. Face shape, golden ratio and symmetry reports, plus a beauty simulator.">
     <meta property="og:image" content="https://fattaillabs.com/RenkaAI/assets/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
     <!-- og:locale:alternate (generated) -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Renka — True 3D Face Analyzer">
-    <meta name="twitter:description" content="Real-mm face measurement, attractiveness reports & beauty simulator. All on-device.">
+    <meta name="twitter:description" content="Real-mm face measurement with TrueScale. Face shape, golden ratio and symmetry reports, plus a beauty simulator.">
     <meta name="twitter:image" content="https://fattaillabs.com/RenkaAI/assets/og.jpg">
 
     <script type="application/ld+json">
@@ -136,6 +136,7 @@
         .nav-brand strong { font-size: 20px; letter-spacing: 0.2px; font-weight: 700; font-family: ui-serif, 'New York', 'Palatino', 'Georgia', serif; }
         .lang-bar { display: flex; gap: 4px; }
         .lang-btn {
+            display: inline-block; text-decoration: none; color: inherit;
             background: transparent; border: 1px solid transparent; border-radius: 9px;
             padding: 5px 7px; font-size: 16px; cursor: pointer; transition: all 0.2s ease; line-height: 1;
         }
@@ -581,14 +582,14 @@
                 <strong>Renka</strong>
             </a>
             <div class="lang-bar">
-                <button class="lang-btn active" data-lang="en" onclick="goLang('en')" title="English">🇺🇸</button>
-                <button class="lang-btn" data-lang="ko" onclick="goLang('ko')" title="한국어">🇰🇷</button>
-                <button class="lang-btn" data-lang="ja" onclick="goLang('ja')" title="日本語">🇯🇵</button>
-                <button class="lang-btn" data-lang="zh-CN" onclick="goLang('zh-CN')" title="简体中文">🇨🇳</button>
-                <button class="lang-btn" data-lang="zh-TW" onclick="goLang('zh-TW')" title="繁體中文">🇹🇼</button>
-                <button class="lang-btn" data-lang="es" onclick="goLang('es')" title="Español">🇪🇸</button>
-                <button class="lang-btn" data-lang="id" onclick="goLang('id')" title="Bahasa Indonesia">🇮🇩</button>
-                <button class="lang-btn" data-lang="th" onclick="goLang('th')" title="ภาษาไทย">🇹🇭</button>
+                <a class="lang-btn active" data-lang="en" href="./" hreflang="en" title="English">🇺🇸</a>
+                <a class="lang-btn" data-lang="ko" href="ko/" hreflang="ko" title="한국어">🇰🇷</a>
+                <a class="lang-btn" data-lang="ja" href="ja/" hreflang="ja" title="日本語">🇯🇵</a>
+                <a class="lang-btn" data-lang="zh-CN" href="zh-cn/" hreflang="zh-CN" title="简体中文">🇨🇳</a>
+                <a class="lang-btn" data-lang="zh-TW" href="zh-tw/" hreflang="zh-TW" title="繁體中文">🇹🇼</a>
+                <a class="lang-btn" data-lang="es" href="es/" hreflang="es" title="Español">🇪🇸</a>
+                <a class="lang-btn" data-lang="id" href="id/" hreflang="id" title="Bahasa Indonesia">🇮🇩</a>
+                <a class="lang-btn" data-lang="th" href="th/" hreflang="th" title="ภาษาไทย">🇹🇭</a>
             </div>
             <a class="nav-cta" href="#download">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -602,11 +603,7 @@
         <div class="hero-bg"></div>
         <div class="hero-copy">
             <div class="eyebrow">
-                <span lang="en">World's first true 3D face analysis</span><span lang="th">การวิเคราะห์ใบหน้าแบบ 3D ของจริงครั้งแรกของโลก</span><span lang="id">Analisis wajah 3D sejati pertama di dunia</span><span lang="es">El primer análisis facial 3D real del mundo</span>
-                <span lang="ko">세계 최초 진짜 3D 얼굴 분석</span>
-                <span lang="ja">世界初の本格3D顔分析</span>
-                <span lang="zh-CN">全球首款真正3D面部分析</span>
-                <span lang="zh-TW">全球首款真正3D臉部分析</span>
+                <span lang="en">3D face analysis in real millimeters</span><span lang="th">วิเคราะห์ใบหน้า 3D วัดเป็นมิลลิเมตรจริง</span><span lang="id">Analisis wajah 3D dalam milimeter nyata</span><span lang="es">Análisis facial 3D en milímetros reales</span><span lang="ko">mm 단위로 측정하는 3D 얼굴 분석</span><span lang="ja">mm単位で測る3D顔分析</span><span lang="zh-CN">毫米级真实3D面部分析</span><span lang="zh-TW">毫米級真實3D臉部分析</span>
             </div>
             <h1 class="serif">
                 <span lang="en">Your face,<br>in <em>true 3D</em>.</span><span lang="th">ใบหน้าของคุณ<br>ใน <em>3D ของจริง</em></span><span lang="id">Wajah kamu,<br>dalam <em>3D sejati</em>.</span><span lang="es">Tu rostro,<br>en <em>3D real</em>.</span>
@@ -771,7 +768,7 @@
             </div>
             <div class="trust-item">
                 <div class="t-num">100%</div>
-                <div class="t-label"><span lang="en">On-device analysis</span><span lang="th">วิเคราะห์บนเครื่อง</span><span lang="id">Analisis di perangkat</span><span lang="es">Análisis en el dispositivo</span><span lang="ko">온디바이스 분석</span><span lang="ja">オンデバイス分析</span><span lang="zh-CN">端上分析</span><span lang="zh-TW">裝置端分析</span></div>
+                <div class="t-label"><span lang="en">On-device measurement</span><span lang="th">วัดบนเครื่อง</span><span lang="id">Pengukuran di perangkat</span><span lang="es">Medición en el dispositivo</span><span lang="ko">온디바이스 측정</span><span lang="ja">端末内で測定</span><span lang="zh-CN">端侧测量</span><span lang="zh-TW">裝置端測量</span></div>
             </div>
         </div>
     </div>
@@ -1135,25 +1132,13 @@
             <div class="lock"><img src="assets/icons/privacy.png" alt="" style="width:38px;height:38px;display:block;"></div>
             <div>
                 <h3>
-                    <span lang="en">Your face never leaves your phone</span><span lang="th">ใบหน้าของคุณไม่เคยออกจากโทรศัพท์</span><span lang="id">Wajah kamu tidak pernah meninggalkan ponsel kamu</span><span lang="es">Tu rostro nunca sale de tu teléfono</span>
-                    <span lang="ko">얼굴 데이터는 폰 밖으로 나가지 않습니다</span>
-                    <span lang="ja">顔データはスマホの外に出ません</span>
-                    <span lang="zh-CN">你的面部数据绝不离开手机</span>
-                    <span lang="zh-TW">你的臉部數據絕不離開手機</span>
+                    <span lang="en">Measurement stays on your phone</span><span lang="th">การวัดทำบนโทรศัพท์ของคุณ</span><span lang="id">Pengukuran tetap di ponselmu</span><span lang="es">La medición se queda en tu teléfono</span><span lang="ko">측정은 내 폰 안에서</span><span lang="ja">測定はスマホの中で</span><span lang="zh-CN">测量在你的手机上完成</span><span lang="zh-TW">測量在你的手機上完成</span>
                 </h3>
                 <p>
-                    <span lang="en">All scanning, measurement and analysis happen 100% on-device. No face data is uploaded, collected or sold — ever.</span><span lang="th">การสแกน การวัด และการวิเคราะห์ทั้งหมดทำบนเครื่อง 100% ไม่มีการอัปโหลด เก็บ หรือขายข้อมูลใบหน้าใด ๆ ทั้งสิ้น</span><span lang="id">Semua pemindaian, pengukuran, dan analisis berjalan 100% di perangkat. Tidak ada data wajah yang diunggah, dikumpulkan, atau dijual — selamanya.</span><span lang="es">Todo el escaneo, la medición y el análisis ocurren 100% en el dispositivo. Ningún dato facial se sube, recopila ni vende, nunca.</span>
-                    <span lang="ko">스캔·측정·분석 전 과정이 100% 기기 안에서 이뤄집니다. 얼굴 데이터는 업로드·수집·판매되지 않습니다.</span>
-                    <span lang="ja">スキャン・測定・分析はすべて100%デバイス内で完結。顔データのアップロード・収集・販売は一切ありません。</span>
-                    <span lang="zh-CN">扫描、测量与分析全程100%在设备端完成。面部数据绝不会被上传、收集或出售。</span>
-                    <span lang="zh-TW">掃描、測量與分析全程100%在裝置端完成。臉部數據絕不會被上傳、收集或出售。</span>
+                    <span lang="en">Scanning, measurement and analysis run on your device. Face data never leaves your phone without your consent, and it is never used for ads or sold.</span><span lang="th">การสแกน การวัด และการวิเคราะห์ทำบนเครื่องของคุณ ข้อมูลใบหน้าจะไม่ออกจากโทรศัพท์โดยไม่ได้รับความยินยอมจากคุณ และไม่ถูกนำไปใช้เพื่อโฆษณาหรือขาย</span><span lang="id">Pemindaian, pengukuran, dan analisis berjalan di perangkatmu. Data wajah tidak keluar dari ponsel tanpa persetujuanmu, dan tidak pernah dipakai untuk iklan atau dijual.</span><span lang="es">El escaneo, la medición y el análisis se hacen en tu dispositivo. Tus datos faciales no salen del teléfono sin tu consentimiento y nunca se usan para publicidad ni se venden.</span><span lang="ko">스캔·측정·분석은 기기 안에서 처리합니다. 얼굴 데이터는 동의 없이 기기 밖으로 나가지 않으며, 광고에 쓰이거나 판매되지 않습니다.</span><span lang="ja">スキャン・測定・分析は端末内で処理します。顔データが同意なく端末の外に出ることはなく、広告に使われたり販売されたりすることもありません。</span><span lang="zh-CN">扫描、测量与分析均在设备端完成。未经你的同意，面部数据不会离开手机，也绝不会用于广告或出售。</span><span lang="zh-TW">掃描、測量與分析皆在裝置端完成。未經你的同意，臉部數據不會離開手機，也絕不會用於廣告或出售。</span>
                 </p>
                 <p class="fineprint">
-                    <span lang="en">Exception: the optional AI Beauty Consult sends your question and related measurement data to our AI server, only while you use it. It is never used for anything else.</span><span lang="th">ข้อยกเว้น: ที่ปรึกษาความงาม AI (ใช้หรือไม่ก็ได้) จะส่งคำถามของคุณและค่าการวัดที่เกี่ยวข้องไปยังเซิร์ฟเวอร์ AI ของเราเฉพาะตอนที่คุณใช้งาน และไม่นำไปใช้เพื่อการอื่นใด</span><span lang="id">Pengecualian: fitur opsional Konsultasi Kecantikan AI mengirim pertanyaan kamu beserta data pengukuran terkait ke server AI kami, hanya selama kamu memakainya. Data itu tidak pernah dipakai untuk hal lain.</span><span lang="es">Excepción: la Consulta de Belleza con IA opcional envía tu pregunta y los datos de medición relacionados a nuestro servidor de IA, solo mientras la usas. Nunca se utiliza para nada más.</span>
-                    <span lang="ko">예외: 선택 기능인 AI 뷰티 상담 이용 시에만 질문과 관련 측정 데이터가 AI 서버로 전송되며, 그 외 용도로는 사용되지 않습니다.</span>
-                    <span lang="ja">例外：オプションのAIビューティー相談を利用する時のみ、質問と関連する測定データがAIサーバーに送信されます。それ以外の用途には一切使用されません。</span>
-                    <span lang="zh-CN">例外：仅在使用可选的 AI 美容咨询时，你的问题和相关测量数据才会发送至 AI 服务器，绝不用于其他用途。</span>
-                    <span lang="zh-TW">例外：僅在使用可選的 AI 美容諮詢時，你的問題和相關測量數據才會發送至 AI 伺服器，絕不用於其他用途。</span>
+                    <span lang="en">AI photo features such as style fitting and hair drawing send only the photo you pick, after you agree the first time. You can withdraw consent in Settings anytime. AI Beauty Consult sends your question and related measurements only while you use it.</span><span lang="th">ฟีเจอร์รูปภาพ AI เช่น ลองสไตล์และวาดทรงผม จะส่งเฉพาะรูปที่คุณเลือกหลังจากที่คุณยินยอมครั้งแรก และยกเลิกความยินยอมได้ทุกเมื่อในการตั้งค่า ที่ปรึกษาความงาม AI จะส่งคำถามและค่าการวัดที่เกี่ยวข้องเฉพาะตอนที่คุณใช้งาน</span><span lang="id">Fitur foto AI seperti style fitting dan menggambar rambut hanya mengirim foto yang kamu pilih, setelah kamu setuju pertama kali. Persetujuan bisa dicabut kapan saja di Pengaturan. Konsultasi Kecantikan AI mengirim pertanyaan dan data pengukuran terkait hanya selama kamu memakainya.</span><span lang="es">Las funciones de foto con IA, como la prueba de estilo y el dibujo de cabello, envían solo la foto que eliges, después de que aceptes la primera vez. Puedes retirar el consentimiento en Ajustes cuando quieras. La Consulta de Belleza con IA envía tu pregunta y las medidas relacionadas solo mientras la usas.</span><span lang="ko">스타일 피팅, 헤어 그리기 같은 AI 사진 기능은 처음 한 번 동의한 뒤 고른 사진만 보내며, 설정에서 언제든 철회할 수 있습니다. AI 뷰티 상담은 이용하는 동안에만 질문과 관련 측정값을 보냅니다.</span><span lang="ja">スタイルフィッティングやヘア描画などのAI写真機能は、最初に一度同意した後、選んだ写真だけを送信します。設定からいつでも取り消せます。AIビューティー相談は、利用中のみ質問と関連する測定値を送信します。</span><span lang="zh-CN">风格试穿、发型绘制等 AI 照片功能仅在你首次同意后发送你选择的照片，可随时在设置中撤回。AI 美容咨询仅在使用时发送你的问题和相关测量数据。</span><span lang="zh-TW">風格試穿、髮型繪製等 AI 照片功能僅在你首次同意後傳送你選擇的照片，可隨時在設定中撤回。AI 美容諮詢僅在使用時傳送你的問題和相關測量數據。</span>
                 </p>
             </div>
         </div>
@@ -1219,6 +1204,19 @@
             if (lang === PAGE_LANG) return;
             location.href = LANG_HOME[lang] + location.search + location.hash;
         }
+        // 언어 링크: 선택을 기억하고 utm 같은 쿼리를 실어 보낸다. 모바일(≤560px)은 지금 언어를 누르면 목록이 펼쳐진다.
+        document.addEventListener('click', function(e) {
+            var a = e.target.closest('.lang-btn');
+            var bar = document.querySelector('.lang-bar');
+            if (!a) { if (bar) bar.classList.remove('open'); return; }
+            if (a.classList.contains('active')) {
+                e.preventDefault();
+                if (window.matchMedia('(max-width: 560px)').matches) bar.classList.toggle('open');
+                return;
+            }
+            localStorage.setItem('preferred-lang', a.dataset.lang);
+            if (location.search || location.hash) { e.preventDefault(); location.href = a.getAttribute('href') + location.search + location.hash; }
+        });
         function setLang(lang) {
             document.body.className = 'lang-' + lang;
             document.documentElement.setAttribute('lang', lang);
@@ -1262,7 +1260,7 @@
                 setLang(langParam);
             } else {
                 const saved = localStorage.getItem('preferred-lang');
-                if (saved && supportedLangs.includes(saved) && saved !== PAGE_LANG && LANG_HOME[saved]) {
+                if (saved && !/[?&](utm_[a-z]+|ttclid|fbclid|gclid)=/.test(location.search) && supportedLangs.includes(saved) && saved !== PAGE_LANG && LANG_HOME[saved]) {
                     // 리다이렉트에 쿼리·해시를 실어 보낸다 — 안 그러면 광고 링크의 utm_* 가
                     // 주소창에서 사라져 링크가 살아 있는지 확인할 방법이 없어진다(세션 캡처는 이미 끝난 뒤다).
                     location.replace(LANG_HOME[saved] + location.search + location.hash);

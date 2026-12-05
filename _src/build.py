@@ -109,6 +109,19 @@ def build(lang, cfg, master):
         # 11/29 로케일 전용 모델(히어로 + 스캔 여정). 이 시점엔 이미 상대 경로 접두어(../)가 붙어 있다
         s, n = re.subn(r'src="((?:\.\./)?)assets/hero-face\.jpg"', r'src="\1assets/hero-face-%s.jpg"' % lang, s)
         assert n == 2, "hero-face src not found (%d)" % n
+    ALT = {  # (히어로, 시뮬레이터) — 원본 alt 는 한국어 고정이라 로케일마다 바꾼다(12/05 SEO 점검)
+        "en": ("Renka face analysis screen with 3D landmarks and millimeter measurements", "Renka beauty simulator before and after example"),
+        "th": ("หน้าจอวิเคราะห์ใบหน้าของ Renka แสดงจุด 3D และค่าการวัดเป็นมิลลิเมตร", "ตัวอย่างก่อนและหลังจากเครื่องจำลองความงามของ Renka"),
+        "id": ("Layar analisis wajah Renka dengan titik 3D dan ukuran milimeter", "Contoh sebelum dan sesudah simulator kecantikan Renka"),
+        "es": ("Pantalla de análisis facial de Renka con puntos 3D y medidas en milímetros", "Ejemplo de antes y después del simulador de belleza de Renka"),
+        "ja": (None, "Renkaの整形シミュレーションのビフォーアフター例"),
+        "zh-CN": ("Renka 面部分析界面，显示3D特征点与毫米测量值", "Renka 整形模拟前后对比示例"),
+        "zh-TW": ("Renka 臉部分析畫面，顯示3D特徵點與毫米測量值", "Renka 整形模擬前後對比範例"),
+    }
+    if lang in ALT:
+        h, m = ALT[lang]
+        if h: s = s.replace('alt="렌카 얼굴 분석 화면 — 3D 랜드마크와 mm 실측 오버레이 예시"', 'alt="%s"' % h)
+        s = s.replace('alt="렌카 성형 시뮬레이션 전후 비교 예시"', 'alt="%s"' % m)
     if lang == "ja":
         # 이미지 alt 는 span 으로 언어를 못 나눠서 원본이 한국어·영어 — 일본어 페이지는 일본어로(11/29 codex 검수)
         s = s.replace('alt="렌카 얼굴 분석 화면 — 3D 랜드마크와 mm 실측 오버레이 예시"', 'alt="Renkaの顔分析画面。3Dの特徴点と計測値の表示例"')
@@ -122,8 +135,8 @@ def build(lang, cfg, master):
                lambda m: m.group(2) if m.group(1) == lang else '', s, flags=re.S)
 
     # ── 언어 버튼·body class ──
-    s = s.replace('<button class="lang-btn active" data-lang="en"', '<button class="lang-btn" data-lang="en"', 1)
-    s = s.replace('<button class="lang-btn" data-lang="%s"' % lang, '<button class="lang-btn active" data-lang="%s"' % lang, 1)
+    s = s.replace('<a class="lang-btn active" data-lang="en"', '<a class="lang-btn" data-lang="en"', 1)
+    s = s.replace('<a class="lang-btn" data-lang="%s"' % lang, '<a class="lang-btn active" data-lang="%s"' % lang, 1)
     s = s.replace('<body class="lang-en">', '<body class="lang-%s">' % lang, 1)
 
     # 로케일 페이지는 저장된 선호 언어로 되돌리지 않는다(URL이 곧 선택).
