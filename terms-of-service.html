@@ -47,6 +47,8 @@
         body.lang-es [lang="en"], body.lang-es [lang="ko"], body.lang-es [lang="ja"], body.lang-es [lang="zh-CN"], body.lang-es [lang="zh-TW"], body.lang-es [lang="id"] { display: none; }
         body.lang-id [lang="id"] { display: block; }
         body.lang-id [lang="en"], body.lang-id [lang="ko"], body.lang-id [lang="ja"], body.lang-id [lang="zh-CN"], body.lang-id [lang="zh-TW"], body.lang-id [lang="es"] { display: none; }
+        body.lang-th [lang="th"] { display: block; }
+        body.lang-th [lang="en"], body.lang-th [lang="ko"], body.lang-th [lang="ja"], body.lang-th [lang="zh-CN"], body.lang-th [lang="zh-TW"], body.lang-th [lang="es"], body.lang-th [lang="id"] { display: none; }
         body.lang-zh-TW [lang="en"], body.lang-zh-TW [lang="ko"], body.lang-zh-TW [lang="ja"], body.lang-zh-TW [lang="zh-CN"], body.lang-zh-TW [lang="es"], body.lang-zh-TW [lang="id"] { display: none; }
         span[lang] { display: none; }
         body.lang-en span[lang="en"] { display: inline; }
@@ -56,12 +58,13 @@
         body.lang-zh-TW span[lang="zh-TW"] { display: inline; }
         body.lang-es span[lang="es"] { display: inline; }
         body.lang-id span[lang="id"] { display: inline; }
+        body.lang-th span[lang="th"] { display: inline; }
     </style>
 </head>
 <body class="lang-en">
     <div class="container">
         <div class="header">
-            <a href="index.html" class="back-link">← <span lang="en">Home</span><span lang="ko">홈으로</span><span lang="ja">ホームへ</span><span lang="zh-CN">返回首页</span><span lang="zh-TW">返回首頁</span><span lang="es">Inicio</span><span lang="id">Beranda</span></a>
+            <a href="index.html" class="back-link">← <span lang="en">Home</span><span lang="ko">홈으로</span><span lang="ja">ホームへ</span><span lang="zh-CN">返回首页</span><span lang="zh-TW">返回首頁</span><span lang="es">Inicio</span><span lang="id">Beranda</span><span lang="th">หน้าแรก</span></a>
             <div class="lang-switcher">
                 <button class="lang-btn active" onclick="setLang('en')" title="English">🇺🇸</button>
                 <button class="lang-btn" onclick="setLang('ko')" title="한국어">🇰🇷</button>
@@ -70,6 +73,7 @@
                 <button class="lang-btn" onclick="setLang('zh-TW')" title="繁體中文">🇹🇼</button>
                 <button class="lang-btn" onclick="setLang('es')" title="Español">🇪🇸</button>
                 <button class="lang-btn" onclick="setLang('id')" title="Bahasa Indonesia">🇮🇩</button>
+                <button class="lang-btn" onclick="setLang('th')" title="ภาษาไทย">🇹🇭</button>
             </div>
         </div>
         
@@ -80,6 +84,7 @@
         <h1 lang="zh-TW">📋 服務條款</h1>
         <h1 lang="es">📋 Términos de Servicio</h1>
         <h1 lang="id">📋 Ketentuan Layanan</h1>
+        <h1 lang="th">📋 ข้อกำหนดการให้บริการ</h1>
         
         <p class="last-updated">
             <span lang="en">Last updated: June 17, 2026</span>
@@ -89,6 +94,7 @@
             <span lang="zh-TW">最後更新：2026年6月17日</span>
             <span lang="es">Última actualización: 17 de junio de 2026</span>
             <span lang="id">Terakhir diperbarui: 17 Juni 2026</span>
+            <span lang="th">อัปเดตล่าสุด: 17 มิถุนายน 2026</span>
         </p>
         
         <!-- Intro -->
@@ -99,6 +105,7 @@
         <div lang="zh-TW"><p>在使用 Renka（「本應用程式」）之前，請仔細閱讀本服務條款（「條款」）。下載、安裝或使用本應用程式即表示您同意受本條款的約束。</p></div>
         <div lang="es"><p>Lea atentamente estos Términos de Servicio ("Términos") antes de usar Renka ("la App"). Al descargar, instalar o usar la App, usted acepta quedar vinculado por estos Términos.</p></div>
         <div lang="id"><p>Harap baca Ketentuan Layanan ("Ketentuan") ini dengan saksama sebelum menggunakan Renka ("Aplikasi"). Dengan mengunduh, memasang, atau menggunakan Aplikasi, Anda setuju untuk terikat oleh Ketentuan ini.</p></div>
+        <div lang="th"><p>โปรดอ่านข้อกำหนดการให้บริการนี้ ("ข้อกำหนด") อย่างละเอียดก่อนใช้งาน Renka ("แอป") การดาวน์โหลด ติดตั้ง หรือใช้งานแอป ถือว่าคุณตกลงที่จะผูกพันตามข้อกำหนดนี้</p></div>
         
         <!-- Section 1 -->
         <div lang="en"><h2>1. App Description</h2><p>Renka is a facial measurement application that uses ARKit face tracking technology to:</p><ul><li>Measure facial dimensions and proportions</li><li>Analyze personal color types based on skin tone</li><li>Calculate golden ratio analysis for facial features</li><li>Track facial changes over time</li></ul><p>All processing is performed locally on your device.</p></div>
@@ -108,6 +115,7 @@
         <div lang="zh-TW"><h2>1. 應用程式說明</h2><p>Renka 是一款使用 ARKit 臉部追蹤技術的臉部測量應用程式，提供以下功能：</p><ul><li>測量臉部尺寸和比例</li><li>基於膚色分析個人色彩類型</li><li>計算臉部特徵的黃金比例分析</li><li>追蹤臉部隨時間的變化</li></ul><p>所有處理均在您的裝置上本機執行。</p></div>
         <div lang="es"><h2>1. Descripción de la App</h2><p>Renka es una aplicación de medición facial que utiliza la tecnología de seguimiento facial de ARKit para:</p><ul><li>Medir dimensiones y proporciones faciales</li><li>Analizar tipos de color personal según el tono de piel</li><li>Calcular el análisis de proporción áurea de los rasgos faciales</li><li>Registrar los cambios faciales a lo largo del tiempo</li></ul><p>Todo el procesamiento se realiza localmente en su dispositivo.</p></div>
         <div lang="id"><h2>1. Deskripsi Aplikasi</h2><p>Renka adalah aplikasi pengukuran wajah yang menggunakan teknologi pelacakan wajah ARKit untuk:</p><ul><li>Mengukur dimensi dan proporsi wajah</li><li>Menganalisis tipe personal color berdasarkan warna kulit</li><li>Menghitung analisis rasio emas pada fitur wajah</li><li>Memantau perubahan wajah dari waktu ke waktu</li></ul><p>Seluruh pemrosesan dilakukan secara lokal di perangkat Anda.</p></div>
+        <div lang="th"><h2>1. คำอธิบายแอป</h2><p>Renka เป็นแอปพลิเคชันวัดใบหน้าที่ใช้เทคโนโลยีการติดตามใบหน้าของ ARKit เพื่อ:</p><ul><li>วัดขนาดและสัดส่วนของใบหน้า</li><li>วิเคราะห์ประเภท Personal Color ตามสีผิว</li><li>คำนวณการวิเคราะห์สัดส่วนทองคำของส่วนต่าง ๆ บนใบหน้า</li><li>ติดตามการเปลี่ยนแปลงของใบหน้าตามช่วงเวลา</li></ul><p>การประมวลผลทั้งหมดดำเนินการภายในอุปกรณ์ของคุณ</p></div>
         
         <!-- Section 2 -->
         <div lang="en"><h2>2. Device Requirements</h2><p>To use Renka, you need:</p><ul><li>An iPhone that supports ARKit face tracking (iPhone X or later)</li><li>iOS 17.6 or later</li><li>Camera permission enabled</li></ul></div>
@@ -117,6 +125,7 @@
         <div lang="zh-TW"><h2>2. 裝置需求</h2><p>使用 Renka 需要：</p><ul><li>支援 ARKit 臉部追蹤的 iPhone（iPhone X 或更新機型）</li><li>iOS 17.6 或更高版本</li><li>啟用相機權限</li></ul></div>
         <div lang="es"><h2>2. Requisitos del dispositivo</h2><p>Para usar Renka necesita:</p><ul><li>Un iPhone compatible con el seguimiento facial de ARKit (iPhone X o posterior)</li><li>iOS 17.6 o posterior</li><li>Permiso de cámara activado</li></ul></div>
         <div lang="id"><h2>2. Persyaratan Perangkat</h2><p>Untuk menggunakan Renka, Anda memerlukan:</p><ul><li>iPhone yang mendukung pelacakan wajah ARKit (iPhone X atau lebih baru)</li><li>iOS 17.6 atau lebih baru</li><li>Izin kamera diaktifkan</li></ul></div>
+        <div lang="th"><h2>2. ข้อกำหนดของอุปกรณ์</h2><p>ในการใช้ Renka คุณต้องมี:</p><ul><li>iPhone ที่รองรับการติดตามใบหน้าด้วย ARKit (iPhone X หรือรุ่นที่ใหม่กว่า)</li><li>iOS 17.6 หรือใหม่กว่า</li><li>เปิดสิทธิ์การเข้าถึงกล้อง</li></ul></div>
         
         <!-- Section 3 -->
         <div lang="en"><h2>3. Age Rating and Usage</h2><p>Renka is rated 9+ on the App Store, meaning it is suitable for all ages. However:</p><ul><li><strong>Minors (under 18):</strong> Should use the App under parental or guardian supervision.</li><li>Parents and guardians are responsible for monitoring their children's use of the App.</li><li>We are not liable for any issues arising from use of the App by minors without proper supervision.</li></ul></div>
@@ -126,6 +135,7 @@
         <div lang="zh-TW"><h2>3. 年齡分級和使用</h2><p>Renka 在 App Store 的分級為 9+，適合所有年齡層使用。但是：</p><ul><li><strong>未成年人（18歲以下）：</strong> 應在家長或監護人的監督下使用本應用程式。</li><li>家長和監護人有責任監督孩子對應用程式的使用。</li><li>對於未成年人在沒有適當監督的情況下使用本應用程式而產生的任何問題，我們不承擔責任。</li></ul></div>
         <div lang="es"><h2>3. Clasificación por edad y uso</h2><p>Renka tiene la clasificación 9+ en la App Store, lo que significa que es apta para todas las edades. No obstante:</p><ul><li><strong>Menores (menores de 18 años):</strong> deben usar la App bajo la supervisión de un padre, madre o tutor.</li><li>Los padres y tutores son responsables de supervisar el uso que sus hijos hacen de la App.</li><li>No nos hacemos responsables de los problemas derivados del uso de la App por parte de menores sin la supervisión adecuada.</li></ul></div>
         <div lang="id"><h2>3. Batasan Usia dan Penggunaan</h2><p>Renka memiliki rating 9+ di App Store, yang berarti sesuai untuk semua usia. Namun:</p><ul><li><strong>Anak di bawah umur (di bawah 18 tahun):</strong> sebaiknya menggunakan Aplikasi dengan pengawasan orang tua atau wali.</li><li>Orang tua dan wali bertanggung jawab mengawasi penggunaan Aplikasi oleh anak mereka.</li><li>Kami tidak bertanggung jawab atas masalah yang timbul dari penggunaan Aplikasi oleh anak di bawah umur tanpa pengawasan yang semestinya.</li></ul></div>
+        <div lang="th"><h2>3. การจัดเรตอายุและการใช้งาน</h2><p>Renka ได้รับการจัดเรต 9+ บน App Store ซึ่งหมายความว่าเหมาะสำหรับทุกวัย อย่างไรก็ตาม:</p><ul><li><strong>ผู้เยาว์ (อายุต่ำกว่า 18 ปี):</strong> ควรใช้แอปภายใต้การดูแลของบิดามารดาหรือผู้ปกครอง</li><li>บิดามารดาและผู้ปกครองมีหน้าที่รับผิดชอบในการดูแลการใช้งานแอปของบุตรหลาน</li><li>เราไม่รับผิดชอบต่อปัญหาใด ๆ ที่เกิดจากการใช้แอปโดยผู้เยาว์ที่ไม่ได้อยู่ภายใต้การดูแลอย่างเหมาะสม</li></ul></div>
         
         <!-- Section 4 -->
         <div lang="en"><h2>4. Acceptable Use</h2><p>You agree to use the App only for its intended purpose of personal facial measurement and analysis. You agree NOT to:</p><ul><li>Use the App for any illegal purposes</li><li>Attempt to reverse engineer or modify the App</li><li>Use the App to measure or analyze others without their consent</li><li>Distribute or share any modified versions of the App</li></ul></div>
@@ -135,6 +145,7 @@
         <div lang="zh-TW"><h2>4. 可接受的使用</h2><p>您同意僅將本應用程式用於其預期目的，即個人臉部測量和分析。您同意不會：</p><ul><li>將本應用程式用於任何非法目的</li><li>嘗試逆向工程或修改本應用程式</li><li>未經他人同意使用本應用程式測量或分析他人</li><li>分發或共享本應用程式的任何修改版本</li></ul></div>
         <div lang="es"><h2>4. Uso aceptable</h2><p>Usted acepta usar la App únicamente para su finalidad prevista de medición y análisis facial personal. Usted acepta NO:</p><ul><li>Usar la App con fines ilegales</li><li>Intentar aplicar ingeniería inversa o modificar la App</li><li>Usar la App para medir o analizar a otras personas sin su consentimiento</li><li>Distribuir o compartir versiones modificadas de la App</li></ul></div>
         <div lang="id"><h2>4. Penggunaan yang Wajar</h2><p>Anda setuju menggunakan Aplikasi hanya untuk tujuan yang dimaksudkan, yaitu pengukuran dan analisis wajah pribadi. Anda setuju untuk TIDAK:</p><ul><li>Menggunakan Aplikasi untuk tujuan yang melanggar hukum</li><li>Mencoba merekayasa balik atau memodifikasi Aplikasi</li><li>Menggunakan Aplikasi untuk mengukur atau menganalisis orang lain tanpa persetujuan mereka</li><li>Mendistribusikan atau membagikan versi Aplikasi yang telah dimodifikasi</li></ul></div>
+        <div lang="th"><h2>4. การใช้งานที่ยอมรับได้</h2><p>คุณตกลงที่จะใช้แอปเพื่อวัตถุประสงค์ที่กำหนดไว้เท่านั้น คือการวัดและวิเคราะห์ใบหน้าของตนเอง คุณตกลงว่าจะ "ไม่" กระทำการต่อไปนี้:</p><ul><li>ใช้แอปเพื่อวัตถุประสงค์ที่ผิดกฎหมายใด ๆ</li><li>พยายามทำวิศวกรรมย้อนกลับหรือดัดแปลงแอป</li><li>ใช้แอปวัดหรือวิเคราะห์ผู้อื่นโดยไม่ได้รับความยินยอมจากบุคคลนั้น</li><li>เผยแพร่หรือแชร์แอปฉบับที่ถูกดัดแปลงใด ๆ</li></ul></div>
         
         <!-- Warning Box -->
         <div class="warning-box">
@@ -145,6 +156,7 @@
             <p lang="zh-TW"><strong>⚠️ 重要提示：</strong> 本應用程式僅供娛樂和個人參考使用。測量結果不應用於醫療診斷或專業目的。</p>
             <p lang="es"><strong>⚠️ Importante:</strong> esta app es solo para entretenimiento y referencia personal. Las mediciones no deben usarse con fines de diagnóstico médico ni profesionales.</p>
             <p lang="id"><strong>⚠️ Penting:</strong> aplikasi ini hanya untuk hiburan dan referensi pribadi. Hasil pengukuran tidak boleh digunakan untuk diagnosis medis atau tujuan profesional.</p>
+            <p lang="th"><strong>⚠️ สำคัญ:</strong> แอปนี้มีไว้เพื่อความบันเทิงและเป็นข้อมูลอ้างอิงส่วนตัวเท่านั้น ไม่ควรนำผลการวัดไปใช้เพื่อการวินิจฉัยทางการแพทย์หรือเพื่อวัตถุประสงค์ทางวิชาชีพ</p>
         </div>
         
         <!-- Section 5 -->
@@ -155,6 +167,7 @@
         <div lang="zh-TW"><h2>5. 智慧財產權</h2><p>Renka 的所有內容、特性和功能均歸 FatTail Labs(Donghwan Lee) 所有，並受國際版權、商標和其他智慧財產權法的保護。</p></div>
         <div lang="es"><h2>5. Propiedad intelectual</h2><p>Todo el contenido, las funciones y la funcionalidad de Renka son propiedad de FatTail Labs (Donghwan Lee) y están protegidos por las leyes internacionales de derechos de autor, marcas registradas y otras leyes de propiedad intelectual.</p></div>
         <div lang="id"><h2>5. Kekayaan Intelektual</h2><p>Seluruh konten, fitur, dan fungsionalitas Renka dimiliki oleh FatTail Labs (Donghwan Lee) dan dilindungi oleh undang-undang hak cipta, merek dagang, serta kekayaan intelektual internasional lainnya.</p></div>
+        <div lang="th"><h2>5. ทรัพย์สินทางปัญญา</h2><p>เนื้อหา ฟีเจอร์ และฟังก์ชันทั้งหมดของ Renka เป็นของ FatTail Labs (Donghwan Lee) และได้รับความคุ้มครองตามกฎหมายลิขสิทธิ์ เครื่องหมายการค้า และทรัพย์สินทางปัญญาอื่น ๆ ระหว่างประเทศ</p></div>
         
         <!-- Section 6 -->
         <div lang="en"><h2>6. Disclaimer of Warranties</h2><p>THE APP IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND. We do not guarantee:</p><ul><li>The accuracy of facial measurements</li><li>The reliability of personal color analysis</li><li>Uninterrupted or error-free operation</li><li>Compatibility with all devices</li></ul></div>
@@ -164,6 +177,7 @@
         <div lang="zh-TW"><h2>6. 免責聲明</h2><p>本應用程式按「原樣」提供，不提供任何形式的保證。我們不保證：</p><ul><li>臉部測量的準確性</li><li>個人色彩分析的可靠性</li><li>不間斷或無錯誤的運行</li><li>與所有裝置的相容性</li></ul></div>
         <div lang="es"><h2>6. Exención de garantías</h2><p>LA APP SE PROPORCIONA "TAL CUAL", SIN GARANTÍAS DE NINGÚN TIPO. No garantizamos:</p><ul><li>La exactitud de las mediciones faciales</li><li>La fiabilidad del análisis de color personal</li><li>Un funcionamiento ininterrumpido o libre de errores</li><li>La compatibilidad con todos los dispositivos</li></ul></div>
         <div lang="id"><h2>6. Penafian Jaminan</h2><p>APLIKASI DISEDIAKAN "SEBAGAIMANA ADANYA" TANPA JAMINAN DALAM BENTUK APA PUN. Kami tidak menjamin:</p><ul><li>Keakuratan pengukuran wajah</li><li>Keandalan analisis personal color</li><li>Pengoperasian tanpa gangguan atau tanpa kesalahan</li><li>Kcompatibilitas dengan semua perangkat</li></ul></div>
+        <div lang="th"><h2>6. การปฏิเสธการรับประกัน</h2><p>แอปนี้ให้บริการ "ตามสภาพ" โดยไม่มีการรับประกันใด ๆ ทั้งสิ้น เราไม่รับประกัน:</p><ul><li>ความแม่นยำของการวัดใบหน้า</li><li>ความน่าเชื่อถือของการวิเคราะห์ Personal Color</li><li>การทำงานที่ไม่หยุดชะงักหรือปราศจากข้อผิดพลาด</li><li>ความเข้ากันได้กับอุปกรณ์ทุกเครื่อง</li></ul></div>
         
         <!-- Section 7 -->
         <div lang="en"><h2>7. Limitation of Liability</h2><p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, FatTail Labs (Donghwan Lee) shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the App.</p></div>
@@ -173,6 +187,7 @@
         <div lang="zh-TW"><h2>7. 責任限制</h2><p>在法律允許的最大範圍內，FatTail Labs(Donghwan Lee) 對因您使用本應用程式而產生的任何間接、附帶、特殊、後果性或懲罰性損害不承擔責任。</p></div>
         <div lang="es"><h2>7. Limitación de responsabilidad</h2><p>EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY, FatTail Labs (Donghwan Lee) no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo derivado del uso que usted haga de la App.</p></div>
         <div lang="id"><h2>7. Batasan Tanggung Jawab</h2><p>SEJAUH DIIZINKAN OLEH HUKUM, FatTail Labs (Donghwan Lee) tidak bertanggung jawab atas kerugian tidak langsung, insidental, khusus, konsekuensial, atau punitif yang timbul dari penggunaan Aplikasi oleh Anda.</p></div>
+        <div lang="th"><h2>7. การจำกัดความรับผิด</h2><p>ภายในขอบเขตสูงสุดที่กฎหมายอนุญาต FatTail Labs (Donghwan Lee) จะไม่รับผิดต่อความเสียหายทางอ้อม ความเสียหายโดยบังเอิญ ความเสียหายพิเศษ ความเสียหายต่อเนื่อง หรือค่าเสียหายเชิงลงโทษใด ๆ ที่เกิดจากการใช้งานแอปของคุณ</p></div>
         
         <!-- Section 8 -->
         <div lang="en"><h2>8. Subscriptions and In-App Purchases</h2><p>Renka offers optional premium features:</p><ul><li><strong>Premium Subscription:</strong> Provides access to advanced features and removes advertisements</li><li>Subscriptions auto-renew unless cancelled at least 24 hours before the end of the current period</li><li>Payment is charged to your Apple ID account</li><li>You can manage and cancel subscriptions in your device's Settings → Apple ID → Subscriptions</li></ul></div>
@@ -182,6 +197,7 @@
         <div lang="zh-TW"><h2>8. 訂閱和應用程式內購買</h2><p>Renka 提供可選的進階功能：</p><ul><li><strong>進階訂閱：</strong> 提供進階功能存取權限並移除廣告</li><li>訂閱會自動續訂，除非在當前週期結束前至少 24 小時取消</li><li>付款將從您的 Apple ID 帳號扣除</li><li>您可以在裝置的設定 → Apple ID → 訂閱中管理和取消訂閱</li></ul></div>
         <div lang="es"><h2>8. Suscripciones y compras dentro de la app</h2><p>Renka ofrece funciones premium opcionales:</p><ul><li><strong>Suscripción Premium:</strong> da acceso a funciones avanzadas y elimina la publicidad</li><li>Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de que finalice el periodo en curso</li><li>El cobro se realiza a través de su cuenta de Apple ID</li><li>Puede gestionar y cancelar las suscripciones en Ajustes → Apple ID → Suscripciones de su dispositivo</li></ul></div>
         <div lang="id"><h2>8. Langganan dan Pembelian Dalam Aplikasi</h2><p>Renka menawarkan fitur premium opsional:</p><ul><li><strong>Langganan Premium:</strong> memberikan akses ke fitur lanjutan dan menghilangkan iklan</li><li>Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berjalan berakhir</li><li>Pembayaran dibebankan ke akun Apple ID Anda</li><li>Anda dapat mengelola dan membatalkan langganan di Pengaturan → Apple ID → Langganan pada perangkat Anda</li></ul></div>
+        <div lang="th"><h2>8. การสมัครสมาชิกและการซื้อภายในแอป</h2><p>Renka มีฟีเจอร์พรีเมียมให้เลือกใช้:</p><ul><li><strong>การสมัครสมาชิกพรีเมียม:</strong> ให้สิทธิ์เข้าถึงฟีเจอร์ขั้นสูงและนำโฆษณาออก</li><li>การสมัครสมาชิกจะต่ออายุโดยอัตโนมัติ เว้นแต่จะยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบปัจจุบัน</li><li>ระบบจะเรียกเก็บเงินจากบัญชี Apple ID ของคุณ</li><li>คุณสามารถจัดการและยกเลิกการสมัครสมาชิกได้ที่ การตั้งค่า → Apple ID → การสมัครรับ ในอุปกรณ์ของคุณ</li></ul></div>
         
         <!-- Section 9 -->
         <div lang="en"><h2>9. Changes to Terms</h2><p>We reserve the right to modify these Terms at any time. We will notify you of any changes by updating the "Last updated" date. Continued use of the App after changes constitutes acceptance of the new Terms.</p></div>
@@ -191,6 +207,7 @@
         <div lang="zh-TW"><h2>9. 條款變更</h2><p>我們保留隨時修改本條款的權利。我們將透過更新「最後更新」日期來通知您任何變更。在變更後繼續使用本應用程式即表示接受新條款。</p></div>
         <div lang="es"><h2>9. Cambios en los Términos</h2><p>Nos reservamos el derecho de modificar estos Términos en cualquier momento. Le notificaremos cualquier cambio actualizando la fecha de "Última actualización". El uso continuado de la App tras los cambios constituye la aceptación de los nuevos Términos.</p></div>
         <div lang="id"><h2>9. Perubahan Ketentuan</h2><p>Kami berhak mengubah Ketentuan ini sewaktu-waktu. Kami akan memberi tahu Anda mengenai perubahan dengan memperbarui tanggal "Terakhir diperbarui". Penggunaan Aplikasi yang berlanjut setelah perubahan berarti Anda menerima Ketentuan yang baru.</p></div>
+        <div lang="th"><h2>9. การเปลี่ยนแปลงข้อกำหนด</h2><p>เราขอสงวนสิทธิ์ในการแก้ไขข้อกำหนดนี้ได้ทุกเมื่อ เราจะแจ้งให้คุณทราบถึงการเปลี่ยนแปลงใด ๆ โดยการอัปเดตวันที่ "อัปเดตล่าสุด" การใช้งานแอปต่อไปหลังจากมีการเปลี่ยนแปลงถือเป็นการยอมรับข้อกำหนดฉบับใหม่</p></div>
         
         <!-- Section 10: AI Consultation Disclaimer -->
         <div lang="en"><h2>10. AI Beauty Consultation Disclaimer</h2><p>Renka includes an optional AI beauty consultation feature ("Rena").</p><ul><li>The AI provides general beauty, styling, diet, and wellness suggestions <strong>for reference only</strong>. It is <strong>not medical, dietary, or professional advice</strong>, and is not a diagnosis or treatment. For any medical or health concern, consult a qualified professional.</li><li>Responses are generated by a third-party AI service (Google Gemini) and may be inaccurate, incomplete, or unsuitable for you. Use your own judgment.</li><li>When you use this feature, certain measurement values and information you provide are transmitted for AI processing as described in our Privacy Policy. By using the feature, you consent to that processing.</li><li>We are not liable for any decisions or outcomes based on AI-generated content.</li></ul></div>
@@ -200,6 +217,7 @@
         <div lang="zh-TW"><h2>10. AI 美容諮詢免責聲明</h2><p>Renka 包含可選的 AI 美容諮詢功能（"蕾娜"）。</p><ul><li>AI <strong>僅供參考</strong>地提供一般性的美容、造型、飲食和健康建議。它<strong>不是醫療、飲食或專業建議</strong>，也不構成診斷或治療。如有任何醫療或健康問題，請諮詢合格的專業人士。</li><li>回覆由第三方 AI 服務（Google Gemini）產生，可能不準確、不完整或不適合您。請自行判斷後使用。</li><li>當您使用此功能時，部分測量數值和您提供的資訊將按照我們的隱私權政策所述被傳送以進行 AI 處理。使用本功能即表示您同意該處理。</li><li>對於基於 AI 產生內容做出的任何決定或結果，我們概不負責。</li></ul></div>
         <div lang="es"><h2>10. Aviso sobre la consulta de belleza con IA</h2><p>Renka incluye una función opcional de consulta de belleza con IA ("Rena").</p><ul><li>La IA ofrece sugerencias generales de belleza, estilo, alimentación y bienestar <strong>solo a título orientativo</strong>. No constituye <strong>asesoramiento médico, dietético ni profesional</strong>, ni es un diagnóstico o tratamiento. Ante cualquier problema médico o de salud, consulte a un profesional cualificado.</li><li>Las respuestas las genera un servicio de IA de terceros (Google Gemini) y pueden ser inexactas, incompletas o poco adecuadas para usted. Utilice su propio criterio.</li><li>Al usar esta función, determinados valores de medición e información que usted facilita se transmiten para su procesamiento por la IA, tal y como se describe en nuestra Política de Privacidad. Al usar la función, usted consiente dicho tratamiento.</li><li>No nos hacemos responsables de las decisiones o los resultados basados en contenidos generados por IA.</li></ul></div>
         <div lang="id"><h2>10. Penafian Konsultasi Kecantikan AI</h2><p>Renka menyertakan fitur konsultasi kecantikan berbasis AI opsional ("Rena").</p><ul><li>AI memberikan saran umum seputar kecantikan, penataan gaya, pola makan, dan kebugaran <strong>hanya sebagai referensi</strong>. Ini <strong>bukan nasihat medis, gizi, maupun profesional</strong>, dan bukan diagnosis atau pengobatan. Untuk masalah medis atau kesehatan apa pun, konsultasikan dengan tenaga profesional yang kompeten.</li><li>Jawaban dihasilkan oleh layanan AI pihak ketiga (Google Gemini) dan dapat tidak akurat, tidak lengkap, atau tidak sesuai bagi Anda. Gunakan pertimbangan Anda sendiri.</li><li>Saat Anda menggunakan fitur ini, nilai pengukuran dan informasi tertentu yang Anda berikan dikirim untuk diproses AI sebagaimana dijelaskan dalam Kebijakan Privasi kami. Dengan menggunakan fitur ini, Anda menyetujui pemrosesan tersebut.</li><li>Kami tidak bertanggung jawab atas keputusan atau hasil yang didasarkan pada konten yang dihasilkan AI.</li></ul></div>
+        <div lang="th"><h2>10. ข้อสงวนสิทธิ์เกี่ยวกับการปรึกษาความงามด้วย AI</h2><p>Renka มีฟีเจอร์ปรึกษาความงามด้วย AI ที่เลือกใช้ได้ ("Rena")</p><ul><li>AI ให้คำแนะนำทั่วไปเกี่ยวกับความงาม สไตล์ อาหาร และสุขภาพที่ดี <strong>เพื่อเป็นข้อมูลอ้างอิงเท่านั้น</strong> คำแนะนำนี้<strong>ไม่ใช่คำแนะนำทางการแพทย์ ด้านโภชนาการ หรือทางวิชาชีพ</strong> และไม่ใช่การวินิจฉัยหรือการรักษา หากมีข้อกังวลด้านการแพทย์หรือสุขภาพใด ๆ โปรดปรึกษาผู้เชี่ยวชาญที่มีคุณสมบัติเหมาะสม</li><li>คำตอบสร้างขึ้นโดยบริการ AI ของบุคคลที่สาม (Google Gemini) และอาจไม่ถูกต้อง ไม่ครบถ้วน หรือไม่เหมาะกับคุณ โปรดใช้วิจารณญาณของคุณเอง</li><li>เมื่อคุณใช้ฟีเจอร์นี้ ค่าการวัดบางส่วนและข้อมูลที่คุณให้ไว้จะถูกส่งไปประมวลผลด้วย AI ตามที่อธิบายไว้ในนโยบายความเป็นส่วนตัวของเรา การใช้ฟีเจอร์นี้ถือว่าคุณยินยอมให้มีการประมวลผลดังกล่าว</li><li>เราไม่รับผิดชอบต่อการตัดสินใจหรือผลลัพธ์ใด ๆ ที่อิงจากเนื้อหาที่สร้างโดย AI</li></ul></div>
 
         <!-- Section 11 -->
         <div lang="en"><h2>11. Contact Us</h2><p>If you have any questions about these Terms, please contact us:</p><ul><li>Email: <a href="mailto:bernard@fattaillabs.com">bernard@fattaillabs.com</a></li></ul></div>
@@ -209,6 +227,7 @@
         <div lang="zh-TW"><h2>11. 聯繫我們</h2><p>如果您對本條款有任何疑問，請聯繫我們：</p><ul><li>電子郵件：<a href="mailto:bernard@fattaillabs.com">bernard@fattaillabs.com</a></li></ul></div>
         <div lang="es"><h2>11. Contacto</h2><p>Si tiene alguna pregunta sobre estos Términos, contáctenos:</p><ul><li>Correo electrónico: <a href="mailto:bernard@fattaillabs.com">bernard@fattaillabs.com</a></li></ul></div>
         <div lang="id"><h2>11. Hubungi Kami</h2><p>Jika Anda memiliki pertanyaan tentang Ketentuan ini, silakan hubungi kami:</p><ul><li>Email: <a href="mailto:bernard@fattaillabs.com">bernard@fattaillabs.com</a></li></ul></div>
+        <div lang="th"><h2>11. ติดต่อเรา</h2><p>หากคุณมีคำถามใด ๆ เกี่ยวกับข้อกำหนดนี้ โปรดติดต่อเรา:</p><ul><li>อีเมล: <a href="mailto:bernard@fattaillabs.com">bernard@fattaillabs.com</a></li></ul></div>
         
         <!-- Info Box -->
         <div class="info-box">
@@ -219,6 +238,7 @@
             <p lang="zh-TW">使用 Renka 即表示您確認已閱讀、理解並同意受本服務條款的約束。</p>
             <p lang="es">Al usar Renka, usted reconoce que ha leído y comprendido estos Términos de Servicio y que acepta quedar vinculado por ellos.</p>
             <p lang="id">Dengan menggunakan Renka, Anda menyatakan telah membaca, memahami, dan setuju untuk terikat oleh Ketentuan Layanan ini.</p>
+            <p lang="th">การใช้ Renka ถือว่าคุณรับทราบว่าได้อ่าน เข้าใจ และตกลงที่จะผูกพันตามข้อกำหนดการให้บริการนี้แล้ว</p>
         </div>
         
         <footer class="footer"><p>© 2025 FatTail Labs. All rights reserved.</p></footer>
@@ -243,7 +263,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             const urlParams = new URLSearchParams(window.location.search);
             const langParam = urlParams.get('lang');
-            const supportedLangs = ['en', 'ko', 'ja', 'zh-CN', 'zh-TW', 'es', 'id'];
+            const supportedLangs = ['en', 'ko', 'ja', 'zh-CN', 'zh-TW', 'es', 'id', 'th'];
             
             if (langParam && supportedLangs.includes(langParam)) {
                 setLangSilent(langParam);

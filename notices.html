@@ -52,6 +52,8 @@
         body.lang-es [lang="es"] { display: block; }
         body.lang-id [lang="id"] { display: block; }
         body.lang-id [lang="en"], body.lang-id [lang="ko"], body.lang-id [lang="ja"], body.lang-id [lang="zh-CN"], body.lang-id [lang="zh-TW"], body.lang-id [lang="es"] { display: none; }
+        body.lang-th [lang="th"] { display: block; }
+        body.lang-th [lang="en"], body.lang-th [lang="ko"], body.lang-th [lang="ja"], body.lang-th [lang="zh-CN"], body.lang-th [lang="zh-TW"], body.lang-th [lang="es"], body.lang-th [lang="id"] { display: none; }
         body.lang-es [lang="en"], body.lang-es [lang="ko"], body.lang-es [lang="ja"], body.lang-es [lang="zh-CN"], body.lang-es [lang="zh-TW"], body.lang-es [lang="id"] { display: none; }
         body.lang-zh-TW [lang="en"], body.lang-zh-TW [lang="ko"], body.lang-zh-TW [lang="ja"], body.lang-zh-TW [lang="zh-CN"], body.lang-zh-TW [lang="id"] { display: none; }
         span[lang] { display: none; }
@@ -62,12 +64,13 @@
         body.lang-zh-TW span[lang="zh-TW"] { display: inline; }
         body.lang-es span[lang="es"] { display: inline; }
         body.lang-id span[lang="id"] { display: inline; }
+        body.lang-th span[lang="th"] { display: inline; }
     </style>
 </head>
 <body class="lang-en">
     <div class="container">
         <div class="header">
-            <a href="index.html" class="back-link">← <span lang="en">Home</span><span lang="id">Beranda</span><span lang="es">Inicio</span><span lang="ko">홈으로</span><span lang="ja">ホームへ</span><span lang="zh-CN">返回首页</span><span lang="zh-TW">返回首頁</span></a>
+            <a href="index.html" class="back-link">← <span lang="en">Home</span><span lang="id">Beranda</span><span lang="es">Inicio</span><span lang="ko">홈으로</span><span lang="ja">ホームへ</span><span lang="zh-CN">返回首页</span><span lang="zh-TW">返回首頁</span><span lang="th">หน้าแรก</span></a>
             <div class="lang-switcher">
                 <button class="lang-btn active" onclick="setLang('en')" title="English">🇺🇸</button>
                 <button class="lang-btn" onclick="setLang('ko')" title="한국어">🇰🇷</button>
@@ -76,6 +79,7 @@
                 <button class="lang-btn" onclick="setLang('zh-TW')" title="繁體中文">🇹🇼</button>
                 <button class="lang-btn" onclick="setLang('es')" title="Español">🇪🇸</button>
                 <button class="lang-btn" onclick="setLang('id')" title="Bahasa Indonesia">🇮🇩</button>
+                <button class="lang-btn" onclick="setLang('th')" title="ภาษาไทย">🇹🇭</button>
             </div>
         </div>
         
@@ -84,6 +88,7 @@
         <h1 lang="ja">📢 お知らせ</h1>
         <h1 lang="zh-CN">📢 公告</h1>
         <h1 lang="zh-TW">📢 公告</h1>
+        <h1 lang="th">📢 ประกาศ</h1>
         
         <p class="subtitle">
             <span lang="en">Latest updates and announcements</span><span lang="id">Pembaruan dan pengumuman terbaru</span><span lang="es">Últimas novedades y anuncios</span>
@@ -91,6 +96,7 @@
             <span lang="ja">最新のアップデートとお知らせ</span>
             <span lang="zh-CN">最新更新和公告</span>
             <span lang="zh-TW">最新更新和公告</span>
+            <span lang="th">อัปเดตและประกาศล่าสุด</span>
         </p>
         
         <!-- ========================================
@@ -204,6 +210,21 @@
                     </ul>
                     <p><a href="https://play.google.com/store/apps/details?id=com.fattail.renka" style="color: #4CAF50; font-weight: 600;">前往 Google Play 下載 →</a></p>
                     <p>💡 <strong>關於訂閱：</strong>Pro 需要在各自的商店分別購買。在 App Store 訂閱的內容不會延續到 Google Play，反之亦然。請在你實際使用的平台上訂閱。</p>
+                </div>
+            </div><div lang="th">
+                <div class="notice-header">
+                    <h2 class="notice-title">📱 Renka มาถึง Android แล้ว</h2>
+                    <span class="notice-date">5 สิงหาคม 2026</span>
+                </div>
+                <div class="notice-content">
+                    <p>Renka พร้อมให้ใช้งานบน Google Play แล้ว การวัดด้วย TrueScale และการวิเคราะห์ความงามที่คุณคุ้นเคยบน iOS ก็มีบน Android เช่นกัน</p>
+                    <ul>
+                        <li>การวัดใบหน้าระดับมิลลิเมตร รูปหน้า สัดส่วนทองคำ ความสมมาตร และการวิเคราะห์ผิว</li>
+                        <li>ลองทรงผมและแว่นตา จำลองศัลยกรรม และแชทแบบตัวต่อตัวกับ Rena</li>
+                        <li>ประวัติและแนวโน้มการวัดของคุณ เหมือนกับบน iOS</li>
+                    </ul>
+                    <p><a href="https://play.google.com/store/apps/details?id=com.fattail.renka" style="color: #4CAF50; font-weight: 600;">ดาวน์โหลดบน Google Play →</a></p>
+                    <p>💡 <strong>เกี่ยวกับการสมัครสมาชิก:</strong> Pro ต้องซื้อแยกกันในแต่ละสโตร์ การสมัครสมาชิกที่ซื้อใน App Store จะไม่ย้ายไปใช้กับ Google Play ได้ และในทางกลับกันก็เช่นกัน โปรดสมัครสมาชิกบนแพลตฟอร์มที่คุณใช้งานจริง</p>
                 </div>
             </div>
         </article>
@@ -320,6 +341,22 @@
                         <li>升級的<strong>美顏自拍</strong>（瘦鼻、淡化瑕疵等）以及更自然的整容模擬器</li>
                     </ul>
                     <p>📅 <strong>更新時間：</strong> 2.0 版本將於 2026年7月6日晚（KST 韓國時間）透過 App Store 陸續發布。視地區不同，可能需要幾小時才會顯示。如果您暫時看不到新功能，請在 App Store 出現更新後點擊「更新」。在更新之前，您將繼續使用目前版本。</p>
+                </div>
+            </div>
+
+            <div lang="th">
+                <div class="notice-header">
+                    <h2 class="notice-title">🎉 Renka 2.0: อัปเดตครั้งใหญ่</h2>
+                    <span class="notice-date">6 กรกฎาคม 2026</span>
+                </div>
+                <div class="notice-content">
+                    <p>Renka กำลังอัปเกรดครั้งใหญ่สู่เวอร์ชัน 2.0! ไฮไลต์ของการอัปเดตครั้งนี้:</p>
+                    <ul>
+                        <li><strong>DietCam</strong>: ถ่ายรูปอาหารเพื่อระบุแคลอรี โซเดียม และดัชนีน้ำตาล (GI) และดูความสัมพันธ์ระหว่างปริมาณโซเดียมที่ได้รับกับอาการหน้าบวมในกราฟเดียว</li>
+                        <li><strong>การวิเคราะห์รูปหน้า</strong>: คะแนนโครงหน้าจากกรามล่าง มุมกราม และ fWHR</li>
+                        <li><strong>บิวตี้เซลฟี่</strong> ที่อัปเกรดแล้ว (ทำจมูกเรียว ลดรอยตำหนิ) และจำลองศัลยกรรมที่ดูเป็นธรรมชาติยิ่งขึ้น</li>
+                    </ul>
+                    <p>📅 <strong>กำหนดการเปิดให้อัปเดต:</strong> เวอร์ชัน 2.0 จะเปิดให้อัปเดตผ่าน App Store ในคืนวันที่ 6 กรกฎาคม 2026 (KST / เวลาเกาหลี) อาจใช้เวลาหลายชั่วโมงกว่าจะปรากฏ ขึ้นอยู่กับภูมิภาคของคุณ หากคุณยังไม่เห็นฟีเจอร์ใหม่ โปรดเปิด App Store แล้วแตะ "อัปเดต" เมื่อพร้อมให้อัปเดต ระหว่างที่ยังไม่ได้อัปเดต คุณจะยังใช้เวอร์ชันปัจจุบันต่อไปได้ตามปกติ</p>
                 </div>
             </div>
         </article>
@@ -471,6 +508,26 @@
                     <p>查看<a href="Renka-FAQ.html" style="color: #4CAF50;">FAQ頁面</a>獲取詳細解答，幫助您更好地使用Renka。</p>
                 </div>
             </div>
+            
+            <div lang="th">
+                <div class="notice-header">
+                    <h2 class="notice-title">📖 เปิดหน้าคำถามที่พบบ่อยแล้ว</h2>
+                    <span class="notice-date">17 มีนาคม 2026</span>
+                </div>
+                <div class="notice-content">
+                    <p>เราได้เผยแพร่หน้าคำถามที่พบบ่อยฉบับครบถ้วน เพื่อตอบคำถามที่ผู้ใช้ถามบ่อยที่สุดเกี่ยวกับ Renka!</p>
+                    <p>หัวข้อที่ครอบคลุม ได้แก่:</p>
+                    <ul>
+                        <li>Renka แตกต่างจากแอปสแกนความงามอื่นอย่างไร</li>
+                        <li>วิธีการวัดใบหน้า</li>
+                        <li>เคล็ดลับการติดตามอาการหน้าบวม</li>
+                        <li>ข้อสงวนสิทธิ์ของฟีเจอร์จำลองศัลยกรรม</li>
+                        <li>อุปกรณ์ที่รองรับ</li>
+                        <li>และอื่น ๆ อีกมากมาย!</li>
+                    </ul>
+                    <p><a href="Renka-FAQ.html" style="color: #4CAF50;">ดูหน้าคำถามที่พบบ่อย</a> เพื่ออ่านคำตอบโดยละเอียดที่จะช่วยให้คุณใช้ Renka ได้อย่างเต็มที่</p>
+                </div>
+            </div>
         </article>
         
         <hr class="notice-divider">
@@ -610,6 +667,25 @@
                     <p>感謝您使用 Renka。我們將繼續改進並添加新功能！</p>
                 </div>
             </div>
+            
+            <div lang="th">
+                <div class="notice-header">
+                    <h2 class="notice-title">🎉 เปิดตัว Renka v1.0!</h2>
+                    <span class="notice-date">2 ธันวาคม 2025</span>
+                </div>
+                <div class="notice-content">
+                    <p>เรายินดีที่จะประกาศการเปิดตัว Renka อย่างเป็นทางการ!</p>
+                    <p>Renka คือแอปวัดใบหน้าที่ใช้เทคโนโลยี AR เพื่อมอบสิ่งต่อไปนี้:</p>
+                    <ul>
+                        <li>การวัดใบหน้าที่แม่นยำ (ความสูง ความกว้าง พื้นที่)</li>
+                        <li>การวิเคราะห์สัดส่วนทองคำและความสมมาตร</li>
+                        <li>การวิเคราะห์ Personal Color</li>
+                        <li>การติดตามอาการหน้าบวมตามช่วงเวลา</li>
+                        <li>การคำนวณสัดส่วนร่างกาย (สัดส่วนศีรษะต่อร่างกาย)</li>
+                    </ul>
+                    <p>ขอบคุณที่ใช้ Renka เราจะปรับปรุงและเพิ่มฟีเจอร์ใหม่อย่างต่อเนื่อง!</p>
+                </div>
+            </div>
         </article>
         
         <footer class="footer"><p>© 2025 FatTail Labs. All rights reserved.</p></footer>
@@ -634,7 +710,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             const urlParams = new URLSearchParams(window.location.search);
             const langParam = urlParams.get('lang');
-            const supportedLangs = ['en', 'ko', 'ja', 'zh-CN', 'zh-TW', 'es', 'id'];
+            const supportedLangs = ['en', 'ko', 'ja', 'zh-CN', 'zh-TW', 'es', 'id', 'th'];
             
             if (langParam && supportedLangs.includes(langParam)) {
                 setLangSilent(langParam);
