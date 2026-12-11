@@ -9,6 +9,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="preload" href="../assets/mesh/hero.json" as="fetch" crossorigin>   <!-- 히어로 메쉬: 스크립트가 돌기 전에 미리 받아 로딩 직후 바로 스캔(12/11) -->
     <link rel="canonical" href="https://fattaillabs.com/RenkaAI/id/">
     <link rel="alternate" hreflang="en" href="https://fattaillabs.com/RenkaAI/">
     <link rel="alternate" hreflang="ko" href="https://fattaillabs.com/RenkaAI/ko/">
@@ -297,12 +298,7 @@
         .chip .v { display: block; font-size: 19px; font-weight: 800; color: var(--green-deep); letter-spacing: -0.3px; }
         .chip.c1 { top: 13%; left: -17%; animation-delay: 0.6s; }
         .chip.c2 { top: 44%; right: -19%; animation-delay: 1.4s; }
-        .chip.c3 { bottom: 11%; left: -12%; animation-delay: 2.2s; }
-        .chip .badge-new {
-            display: inline-block; font-size: 8.5px; font-weight: 800; letter-spacing: 1px;
-            background: var(--green-grad); color: #fff;
-            border-radius: 999px; padding: 2px 7px; margin-left: 5px; vertical-align: 2px;
-        }
+        .chip.c3 { bottom: 24%; left: -12%; animation-delay: 2.2s; }   /* 11% 면 아래 수치 줄(Φ·Sym·Skin)을 덮었다(12/11) */
         @media (max-width: 900px) {
             .chip.c1 { left: -6%; } .chip.c2 { right: -6%; } .chip.c3 { left: -2%; }
         }
@@ -471,6 +467,17 @@
         /* 히어로: 실제 얼굴 메쉬 캔버스 — 켜지면 기존 SVG 도형·CSS 스캔라인은 물러난다 */
         .mesh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
         .phone-screen.mesh-on .scanline, .phone-screen.mesh-on #faceOverlay { display: none; }
+        /* 12/11 시네마틱: 메쉬가 그려질 때만 사진과 메쉬가 함께 아주 천천히 다가간다(같은 변환이라 정렬 유지) */
+        @keyframes heroPush { from { transform: scale(1); } to { transform: scale(1.07); } }
+        @media (prefers-reduced-motion: no-preference) {
+            .phone-screen.mesh-on .screen-photo, .phone-screen.mesh-on .mesh-canvas { transform-origin: 50% 45%; animation: heroPush 16s ease-in-out infinite alternate; }
+        }
+        /* 12/11: 점수 카드·수치 줄·'스캔 중' 문구가 스캔과 함께 나타났다 흩어질 때 사라진다(JS 가 .cine·.show 를 단다) */
+        .hero-visual.cine-wait .chip, .hero-visual.cine-wait #heroMetrics, .hero-visual.cine-wait .screen-caption { opacity: 0; }
+        .hero-visual.cine .chip { opacity: 0; translate: 0 10px; transition: opacity 0.45s ease, translate 0.6s cubic-bezier(.2,.8,.2,1); }
+        .hero-visual.cine .chip.show { opacity: 1; translate: 0 0; }
+        .hero-visual.cine #heroMetrics, .hero-visual.cine .screen-caption { opacity: 0; transition: opacity 0.5s ease; }
+        .hero-visual.cine #heroMetrics.show, .hero-visual.cine .screen-caption.show { opacity: 1; }
         .hero-visual { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.5s cubic-bezier(.2,.8,.2,1); }
 
         /* 스캔 여정: 무대는 붙어 있고 글이 지나간다 */
@@ -554,6 +561,21 @@
             .cta-inner .store-badge { width: calc(50% - 12px); max-width: 172px; margin: 6px 4px; }
             .cta-inner .store-badge img { width: 100%; height: auto; }
         }
+        /* ══ 폰 첫 화면 (2026-12-11) — 방문자는 3~4초 머문다. 얼굴 스캔(카드·태그·수치 줄)이 첫 화면 안에 다 들어오게
+           제목 → 휴대폰(높이를 화면에 맞춰 줄임) → 설명 → 배지. 배지는 접힌 아래로 가지만 위 메뉴줄 '다운로드'는 늘 보인다 ══ */
+        @media (max-width: 640px) {
+            .hero { gap: 0; padding-top: 16px; }
+            .hero-copy { display: contents; }
+            .hero .eyebrow { order: 1; justify-self: center; margin-bottom: 12px; font-size: 11px; letter-spacing: 1.6px; padding: 6px 12px; }
+            .hero h1 { order: 2; margin-bottom: 14px; }
+            .hero-visual { order: 3; margin-bottom: 28px; }
+            .hero .sub { order: 4; }
+            .hero-ctas { order: 5; }
+            .hero .phone-screen { aspect-ratio: auto; height: clamp(350px, calc(100svh - 340px), 560px); }
+            /* 휴대폰이 짧아져 카드가 얼굴 태그(눈꼬리·하악각)를 덮었다 → 매력도는 위로, 붓기는 아래(수치 줄 왼쪽)로 */
+            .chip.c1 { top: 5%; } .chip.c3 { bottom: 1%; left: -4%; }
+            .hero .screen-caption { display: none; }   /* 짧은 휴대폰에선 붓기 카드 밑에 깔린다 */
+        }
 
         /* ══ 일본어·한국어 모바일은 간단하게 (2026-11-29) — 히어로 → 앱 실제 화면 3장 → 다운로드. 긴 스캔 여정·기능 행·카드 묶음은 폰에서 숨김 ══ */
         /* 한국어는 낱말 중간에서 줄이 끊기지 않게('준 / 비' 방지) */
@@ -635,7 +657,7 @@
                 <div class="phone-screen">
                     <div class="phone-notch"></div>
                     <!-- 실사 얼굴 + 앱 윤곽 오버레이(틸 턱선·노랑 하악각·주황 턱끝·흰/마젠타 캘리퍼) 합성 -->
-                    <img class="screen-photo" id="heroPhoto" src="../assets/hero-face.jpg" alt="Layar analisis wajah Renka dengan titik 3D dan ukuran milimeter">
+                    <img class="screen-photo" id="heroPhoto" fetchpriority="high" src="../assets/hero-face.jpg" alt="Layar analisis wajah Renka dengan titik 3D dan ukuran milimeter">
                     <svg class="scan-face" viewBox="0 0 200 420" aria-hidden="true">
                         <defs>
                             <linearGradient id="meshg" x1="0" y1="0" x2="1" y2="1">
@@ -659,7 +681,7 @@
                         </g>
                         </g>
                         <!-- 하단 미니 지표 바: 6대 메트릭 중 플로팅 칩(매력도·윤곽·붓기) 외 나머지 3종 -->
-                        <g font-family="-apple-system, sans-serif">
+                        <g id="heroMetrics" font-family="-apple-system, sans-serif">
                             <rect x="26" y="330" width="148" height="30" rx="9" fill="rgba(10,14,11,0.55)"/>
                             <text x="38" y="349" font-size="9" fill="rgba(230,244,222,0.9)">Φ 1.61</text>
                             <text x="84" y="349" font-size="9" fill="#2AC7BD">Sym 91</text>
@@ -667,6 +689,12 @@
                         </g>
                     </svg>
                     <div class="scanline"></div>
+                    <!-- 12/11: 얼굴 위 측정 태그 — 스캔 띠가 그 자리(MediaPipe 점 번호 data-at)를 지날 때 캔버스가 그린다. 이름은 앱 문자열 -->
+                    <div class="face-tags" hidden>
+                        <span data-at="33" data-side="l"><span class="k"><span lang="id">Kemiringan Mata</span></span><span class="v">+5°</span></span>
+                        <span data-at="297" data-side="r"><span class="k"><span lang="id">Tekstur</span></span><span class="v">81</span></span>
+                        <span data-at="172" data-side="l"><span class="k"><span lang="id">Sudut Rahang</span></span><span class="v">141°</span></span>
+                    </div>
                     <div class="screen-caption">
                         <span lang="id">Memindai · 1.220 titik</span>
                     </div>
@@ -677,13 +705,15 @@
                 <span class="v">84</span>
             </div>
             <div class="chip c2">
-                <span class="k"><span lang="id">Kontur</span><span class="badge-new">NEW</span></span>
+                <span class="k"><span lang="id">Kontur</span></span>
                 <span class="v">82</span>
             </div>
             <div class="chip c3">
                 <span class="k"><span lang="id">Pembengkakan</span></span>
                 <span class="v">3 <small style="font-size:11px;font-weight:700;color:#59A24E;">Low</small></span>
             </div>
+            <!-- 12/11: 점수 카드·수치 줄은 메쉬 스캔과 함께 나타났다 사라진다(renka-motion.js). 스크립트가 늦거나 실패해도 3.5초 뒤엔 그대로 보인다 -->
+            <script>(function(){var h=document.currentScript.parentNode;if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('cine-wait');setTimeout(function(){h.classList.remove('cine-wait');},3500);})();</script>
         </div>
     </header>
     <!-- ══ Trust strip ══ -->

@@ -4,8 +4,8 @@
  * 전부 점진적 향상이다. 이 파일이 안 불리거나 메쉬 JSON 을 못 받아도 기존 페이지(사진·SVG·텍스트)가
  * 그대로 보인다. 텍스트는 전부 HTML 에 있어 크롤러(네이버·LLM 봇)가 읽는 내용은 바뀌지 않는다.
  *
- *  1. 히어로  — 사진 위에 실제 얼굴 메쉬(MediaPipe 468점 + 변 중점 = 앱과 같은 1,220점)가 짜여 들어오고
- *               앱과 같은 색(0x66CC66)으로 맥동, 스캔바(0x00FF4D)가 지나가는 변을 밝힌다.
+ *  1. 히어로  — 맨얼굴로 쉬다가 스캔 띠(0x00FF4D)가 지나가며 실제 얼굴 메쉬(MediaPipe 468점 + 변 중점 = 앱과 같은
+ *               1,220점, 0x66CC66)를 남기고, 잠깐 반짝인 뒤 돌아서며 흩어진다(12/11, 약 9.7초 주기).
  *  2. 여정    — 스크롤로 스캔 → 비율 → 대칭 → 붓기 네 장면. 수치는 사진의 랜드마크로 실제 계산한다.
  *  3. 개인정보 — 데이터 점들이 폰 실루엣 밖으로 못 나가고 튕겨 들어온다.
  *  4. CTA     — 스크롤에 따라 그라데이션이 흐른다.
@@ -55,7 +55,7 @@
 
   // ── 공용: 캔버스 크기 맞추기, 화면에 보일 때만 돌리기 ──────────────
   function fit(canvas) {
-    var r = canvas.getBoundingClientRect();
+    var cw = canvas.clientWidth, ch = canvas.clientHeight, r = (cw && ch) ? { width: cw, height: ch } : canvas.getBoundingClientRect();   // 변환 전 크기
     var w = Math.max(1, Math.round(r.width * DPR)), h = Math.max(1, Math.round(r.height * DPR));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     return { w: w, h: h };
@@ -131,6 +131,12 @@
   }
 
   // ── 1. 히어로 메쉬 ─────────────────────────────────────────
+  // 12/11 시네마틱: 메쉬가 늘 얼굴을 덮고 있으면 징그럽다(사용자) → 맨얼굴로 쉬다가 스캔 띠가 이마에서 턱까지
+  // 지나가며 메쉬를 남기고(띠 근처만 밝고 금방 옅어짐), 잠깐 반짝인 뒤 깊이(z)를 따라 살짝 돌아서며 흩어진다.
+  // 사진·캔버스는 CSS 로 아주 천천히 다가간다(.mesh-on 일 때만, 둘이 같은 변환이라 정렬 유지).
+  // 12/11 2차: 로딩이 끝나면 바로 스캔(lead 0), 점수 카드는 스캔 진행률 SHOW 에 하나씩 떠서 숫자가 올라가고 흩어질 때 차례로 사라진다
+  // 12/11 3차: 방문자는 3~4초 머문다 → 순환 없이 스캔 2.3초 안에 카드 3·얼굴 태그 3·수치 줄이 전부 뜨고 5.5초까지 그대로 머문다
+  var HERO_T = { lead: 0, scan: 2300, hold: 3200, fade: 1400, rest: 2600 }, SHOW = [0.15, 0.45, 0.75];
   function initHero() {
     var img = document.getElementById('heroPhoto');
     var screen = img && img.closest('.phone-screen');
@@ -140,37 +146,165 @@
     canvas.setAttribute('aria-hidden', 'true');
     img.insertAdjacentElement('afterend', canvas);
     var ctx = canvas.getContext('2d');
-    var t0 = 0;
+    var t0 = 0, CYCLE = HERO_T.scan + HERO_T.hold + HERO_T.fade + HERO_T.rest;
+    var pts = new Float32Array(468 * 2), seed = new Float32Array(468);
+    for (var k = 0; k < 468; k++) seed[k] = Math.abs((Math.sin(k * 12.9898) * 43758.5453) % 1);   // 점마다 고정된 흔들림
+    var vis = screen.closest('.hero-visual'), chips = vis ? [].slice.call(vis.querySelectorAll('.chip')) : [];
+    var metrics = document.getElementById('heroMetrics'), caption = screen.querySelector('.screen-caption');
+    var nums = chips.map(function (c) {                                   // 카드 숫자(첫 글자 마디)를 보일 때마다 0 부터 올린다
+      var v = c.querySelector('.v'), node = v && v.firstChild, m = node && node.nodeType === 3 && node.nodeValue.match(/^(\s*)(\d+(?:\.\d+)?)/);
+      return m ? { node: node, pre: m[1], to: parseFloat(m[2]), dec: (m[2].split('.')[1] || '').length, rest: node.nodeValue.slice(m[0].length), at: -1 } : null;
+    });
+    // 얼굴 위 측정 태그(.face-tags, 문구는 HTML·로케일별): 스캔 띠가 그 점을 지나는 순간 붙고, 메쉬와 함께 흩어진다
+    var tags = [].slice.call(screen.querySelectorAll('.face-tags > [data-at]')).map(function (el) {
+      var k = el.querySelector('.k'), v = el.querySelector('.v');
+      return { at: +el.getAttribute('data-at'), side: el.getAttribute('data-side'), k: k ? k.textContent.trim() : '', v: v ? v.textContent.trim() : '', on: -1 };
+    });
+    function show(el, on) { if (el && el.classList.contains('show') !== on) el.classList.toggle('show', on); }
+    function stage(t, now) {
+      var S = HERO_T.scan, D = S + HERO_T.hold, F = HERO_T.fade;
+      chips.forEach(function (c, i) {
+        var on = t >= S * SHOW[i] && t < D + F * (0.1 + i * 0.2), n = nums[i];
+        if (on && !c.classList.contains('show') && n) n.at = now;
+        show(c, on);
+        if (n && n.at >= 0) { var k = clamp((now - n.at) / 900); n.node.nodeValue = n.pre + (n.to * ease(k)).toFixed(n.dec) + n.rest; if (k >= 1) n.at = -1; }
+      });
+      show(metrics, t >= S * 0.95 && t < D + F * 0.5);
+      show(caption, t < D);
+    }
 
     function ready() { return mesh && img.complete && img.naturalWidth; }
     function frame(now) {
       if (!ready()) return;
-      if (!t0) { t0 = now; screen.classList.add('mesh-on'); }
+      if (!t0) { t0 = now; screen.classList.add('mesh-on'); if (vis && !RM) { vis.classList.add('cine'); vis.classList.remove('cine-wait'); } }
       var size = fit(canvas), face = (mesh.faces[faceKeyFor(img)] || mesh.faces.asia);
       var W = img.naturalWidth, H = img.naturalHeight, s = Math.max(size.w / W, size.h / H);
       var map = { W: W, H: H, s: s, ox: (size.w - W * s) / 2, oy: (size.h - H * s) / 2 };
       ctx.clearRect(0, 0, size.w, size.h);
+      if (RM) { drawMesh(ctx, face, map, 1, 0.13, 0.3, null, 0); return 'done'; }   // 움직임 줄이기: 옅은 메쉬 한 장
 
-      var intro = RM ? 1 : clamp((now - t0) / 2400);
-      var pulse = RM ? 0.5 : 0.5 + 0.5 * Math.sin((now - t0) / 4000 * 6.2832);   // 앱 4초 맥동
-      var top = face.box.y0 * H * s + map.oy, bot = face.box.y1 * H * s + map.oy;
-      var scanY = null, band = (bot - top) * 0.05;
-      if (!RM && intro >= 1) {
-        var ph = ((now - t0 - 2400) / 3600) % 1;                            // 3.6초 왕복
-        scanY = top + (0.5 - 0.5 * Math.cos(ph * 6.2832)) * (bot - top);
-        var g = ctx.createLinearGradient(0, scanY - band * 2.4, 0, scanY + band * 2.4);
-        g.addColorStop(0, 'rgba(134,201,114,0)'); g.addColorStop(0.5, 'rgba(134,201,114,0.20)'); g.addColorStop(1, 'rgba(134,201,114,0)');
-        ctx.fillStyle = g; ctx.fillRect(size.w * 0.06, scanY - band * 2.4, size.w * 0.88, band * 4.8);
-      }
-      drawMesh(ctx, face, map, ease(intro), (0.22 + 0.14 * pulse) * clamp(intro * 1.6 - 0.3),
-               0.55 + 0.25 * pulse, scanY, band);
-      if (RM && intro >= 1) return 'done';
+      var t = now - t0 - HERO_T.lead;
+      if (t < 0) return;
+      t %= CYCLE;
+      stage(t, now);
+      var top = face.box.y0 * H * s + map.oy, fh = (face.box.y1 - face.box.y0) * H * s;
+      var o = { fh: fh, trail: 0.26, lead: fh * 0.05, tail: fh * 0.2, band: fh * 0.022, q: 0, tw: 0 };
+      if (t < HERO_T.scan) {                                              // ① 스캔: 띠가 지나간 자리에만 메쉬
+        var u = t / HERO_T.scan, env = Math.sin(u * Math.PI);
+        o.scanY = top - fh * 0.08 + (0.5 - 0.5 * Math.cos(u * Math.PI)) * fh * 1.16;
+        sweep(ctx, size, o.scanY, o.band, env);
+      } else if (t < HERO_T.scan + HERO_T.hold) {                         // ② 머묾: 옅은 메쉬, 점이 반짝인다
+        o.level = o.trail; o.tw = now;
+      } else if (t < HERO_T.scan + HERO_T.hold + HERO_T.fade) {           // ③ 흩어짐: 떠오르며 살짝 돌아선다
+        o.level = o.trail; o.tw = now;
+        o.q = ease((t - HERO_T.scan - HERO_T.hold) / HERO_T.fade);
+      } else { tags.forEach(function (g) { g.on = -1; }); return; }       // ④ 맨얼굴
+      drawScanMesh(ctx, face, map, o);
+      drawTags(ctx, size, now, o);
     }
+
+    // 태그: 점(랜드마크) → 짧은 선 → 어두운 알약(이름 + 값). 띠가 그 점을 지나면 0.35초에 걸쳐 나타난다
+    function drawTags(ctx, size, now, o) {
+      if (!tags.length) return;
+      var fade = Math.pow(1 - o.q, 1.5);
+      if (fade < 0.02) return;
+      var u = DPR, fk = 9.5 * u, fv = 13 * u, padX = 7 * u, padY = 5 * u, gap = 4 * u, edge = 6 * u, ff = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", sans-serif';
+      tags.forEach(function (g) {
+        var x = pts[g.at * 2], y = pts[g.at * 2 + 1];
+        if (o.scanY !== undefined && o.scanY < y) return;                   // 띠가 아직 안 지나감
+        if (g.on < 0) g.on = now;
+        var a = ease(clamp((now - g.on) / 350)) * fade;
+        if (a < 0.02) return;
+        var lead = 18 * u, room = g.side === 'l' ? x - lead - edge : size.w - edge - x - lead;
+        ctx.font = '600 ' + fk + 'px ' + ff;
+        var lines = [g.k], wk = ctx.measureText(g.k).width;
+        if (wk + padX * 2 > room && g.k.indexOf(' ') > 0) {                // 자리가 모자라면 이름을 두 줄로(스페인어 등)
+          var m = g.k.length / 2, best = -1;
+          for (var c = 0; c < g.k.length; c++) if (g.k[c] === ' ' && (best < 0 || Math.abs(c - m) < Math.abs(best - m))) best = c;
+          lines = [g.k.slice(0, best), g.k.slice(best + 1)];
+          wk = Math.max(ctx.measureText(lines[0]).width, ctx.measureText(lines[1]).width);
+        }
+        ctx.font = '800 ' + fv + 'px ' + ff; var wv = ctx.measureText(g.v).width;
+        var lk = fk * 1.15, w = Math.max(wk, wv) + padX * 2, h = lk * lines.length + fv + padY * 2 + gap * 0.5;
+        var fits = w <= room, bx = clamp(g.side === 'l' ? x - lead - w : x + lead, edge, size.w - edge - w), by, lx, ly;
+        if (fits) { by = y - h / 2; lx = g.side === 'l' ? bx + w : bx; ly = y; }      // 옆에: 점 → 가로선 → 알약
+        else { by = y - h - 14 * u; lx = clamp(x, bx + 8 * u, bx + w - 8 * u); ly = by + h; }   // 그래도 모자라면 점 위로
+        by -= (1 - a) * 4 * u; if (!fits) ly -= (1 - a) * 4 * u;
+        ctx.globalAlpha = a;
+        ctx.strokeStyle = 'rgba(' + SCAN + ',0.75)'; ctx.lineWidth = Math.max(1, 0.9 * u);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(lx, ly); ctx.stroke();
+        ctx.fillStyle = 'rgba(' + SCAN + ',0.95)'; ctx.beginPath(); ctx.arc(x, y, 2.2 * u, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(10,14,11,0.62)'; ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, w, h, 7 * u); else ctx.rect(bx, by, w, h);
+        ctx.fill();
+        ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+        ctx.font = '600 ' + fk + 'px ' + ff; ctx.fillStyle = 'rgba(230,244,222,0.82)';
+        for (var li = 0; li < lines.length; li++) ctx.fillText(lines[li], bx + padX, by + padY + li * lk);
+        ctx.font = '800 ' + fv + 'px ' + ff; ctx.fillStyle = '#9FDD8B'; ctx.fillText(g.v, bx + padX, by + padY + lk * lines.length + gap * 0.5);
+        ctx.globalAlpha = 1;
+      });
+    }
+
+    // 띠: 가로로도 양끝이 사라지는 빛줄기 + 위아래로 번지는 초록 안개
+    function sweep(ctx, size, y, band, env) {
+      var g = ctx.createLinearGradient(0, y - band * 3, 0, y + band * 3);
+      g.addColorStop(0, 'rgba(134,201,114,0)'); g.addColorStop(0.5, 'rgba(134,201,114,' + (0.18 * env).toFixed(3) + ')'); g.addColorStop(1, 'rgba(134,201,114,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, y - band * 3, size.w, band * 6);
+      var h = ctx.createLinearGradient(0, 0, size.w, 0);
+      h.addColorStop(0.05, 'rgba(' + SCAN + ',0)'); h.addColorStop(0.5, 'rgba(' + SCAN + ',' + (0.55 * env).toFixed(3) + ')'); h.addColorStop(0.95, 'rgba(' + SCAN + ',0)');
+      ctx.fillStyle = h; ctx.fillRect(0, y - 0.6 * DPR, size.w, 1.2 * DPR);
+    }
+
+    // 변·점의 밝기를 8단계로 묶어 단계마다 한 번씩만 칠한다(변 1,322개 + 점 1,220개도 가볍게)
+    function drawScanMesh(ctx, face, map, o) {
+      var p = face.p, e = mesh.edges, n = mesh.nEdges, i, l, LV = 8;
+      var Ws = map.W * map.s, cx = (face.box.x0 + face.box.x1) / 2 * Ws + map.ox;
+      var q = o.q, th = q * 0.17, cs = Math.cos(th), sn = Math.sin(th), lift = q * o.fh * 0.05;
+      for (i = 0; i < 468; i++) {
+        var x = p[i * 3] * Ws + map.ox, y = p[i * 3 + 1] * map.H * map.s + map.oy;
+        if (q > 0) { x = cx + (x - cx) * cs * (1 + q * 0.05) - (p[i * 3 + 2] - 0.07) * Ws * sn; y -= lift * (0.5 + seed[i]); }
+        pts[i * 2] = x; pts[i * 2 + 1] = y;
+      }
+      function amt(y) {
+        if (o.scanY === undefined) return o.level;
+        var d = o.scanY - y;
+        if (d < -o.lead) return 0;
+        if (d < 0) return 1 + d / o.lead;
+        return o.trail + (1 - o.trail) * Math.exp(-d / o.tail);
+      }
+      var lineK = 0.5 * Math.pow(1 - q, 2), ptK = 0.9 * Math.pow(1 - q, 1.2);
+      var lp = [], pp = [], hi = new Path2D();
+      for (l = 0; l <= LV; l++) { lp.push(new Path2D()); pp.push(new Path2D()); }
+      var r = Math.max(0.9, 0.95 * DPR);
+      for (i = 0; i < n; i++) {
+        var a = e[i * 2], b = e[i * 2 + 1];
+        var ax = pts[a * 2], ay = pts[a * 2 + 1], bx = pts[b * 2], by = pts[b * 2 + 1], my = (ay + by) / 2;
+        l = Math.round(amt(my) * LV);
+        if (l > 0 && lineK > 0.01) { lp[l].moveTo(ax, ay); lp[l].lineTo(bx, by); }
+        if (o.scanY !== undefined && Math.abs(my - o.scanY) < o.band) { hi.moveTo(ax, ay); hi.lineTo(bx, by); }
+        if (i < mesh.mids.length) {                                       // 변 중점 = 앱의 1,220점 중 752점
+          var mx = (ax + bx) / 2, l2 = Math.round(amt(my) * LV * (o.tw ? 0.75 + 0.25 * Math.sin(o.tw / 240 + i * 2.39) : 1));
+          if (l2 > 0) { pp[l2].moveTo(mx + r * 0.7, my); pp[l2].arc(mx, my, r * 0.7, 0, 6.2832); }
+        }
+      }
+      for (i = 0; i < 468; i++) {
+        var px = pts[i * 2], py = pts[i * 2 + 1];
+        l = Math.round(amt(py) * LV * (o.tw ? 0.7 + 0.3 * Math.sin(o.tw / 260 + i * 1.7) : 1));
+        if (l > 0) { pp[l].moveTo(px + r, py); pp[l].arc(px, py, r, 0, 6.2832); }
+      }
+      ctx.lineWidth = Math.max(0.6, 0.55 * DPR);
+      for (l = 1; l <= LV; l++) {
+        if (lineK > 0.01) { ctx.strokeStyle = 'rgba(' + GREEN + ',' + (lineK * l / LV).toFixed(3) + ')'; ctx.stroke(lp[l]); }
+        if (ptK > 0.01) { ctx.fillStyle = 'rgba(' + POINT + ',' + (ptK * l / LV).toFixed(3) + ')'; ctx.fill(pp[l]); }
+      }
+      if (o.scanY !== undefined) { ctx.strokeStyle = 'rgba(' + SCAN + ',0.34)'; ctx.lineWidth = Math.max(0.7, 0.65 * DPR); ctx.stroke(hi); }
+    }
+
     onMesh(function () {
       if (RM) { var once = function () { if (ready()) frame(performance.now()); else img.addEventListener('load', once, { once: true }); }; once(); return; }
       loopWhenVisible(screen, frame);
     });
-    img.addEventListener('load', function () { t0 = 0; });   // 언어 전환으로 사진이 바뀌면 다시 짜여 들어온다
+    img.addEventListener('load', function () { t0 = 0; });   // 사진이 바뀌면 처음부터
     window.addEventListener('resize', function () { if (RM && ready()) frame(performance.now()); });
   }
 
@@ -389,7 +523,7 @@
   // ── 5. 히어로 칩 카운트업 · 포인터 기울기 · 기능 행 수치 ───────────
   function initTickers() {
     if (RM) return;
-    [].slice.call(document.querySelectorAll('.chip .v, [data-tick]')).forEach(function (el, k) {
+    [].slice.call(document.querySelectorAll(RM ? '.chip .v, [data-tick]' : '[data-tick]')).forEach(function (el, k) {
       var node = el.firstChild;
       if (!node || node.nodeType !== 3) return;
       var m = node.nodeValue.match(/^(\s*)(\d+(?:\.\d+)?)/);
