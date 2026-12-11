@@ -577,14 +577,13 @@
             .hero .screen-caption { display: none; }   /* 짧은 휴대폰에선 붓기 카드 밑에 깔린다 */
         }
 
-        /* ══ 일본어·한국어 모바일은 간단하게 (2026-11-29) — 히어로 → 앱 실제 화면 3장 → 다운로드. 긴 스캔 여정·기능 행·카드 묶음은 폰에서 숨김 ══ */
+        /* ══ 모바일은 간단하게 (2026-11-29 일본어·한국어, 12/12 전 언어) — 히어로 → 앱 실제 화면 3장 → 다운로드. 긴 스캔 여정·기능 행·카드 묶음은 폰에서 숨김 ══ */
         /* 한국어는 낱말 중간에서 줄이 끊기지 않게('준 / 비' 방지) */
         html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
         .m-simple { display: none; }
         @media (max-width: 640px) {
-            html[lang="ja"] .trust, html[lang="ja"] .journey, html[lang="ja"] .section,
-            html[lang="ko"] .trust, html[lang="ko"] .journey, html[lang="ko"] .section { display: none; }
-            html[lang="ja"] .m-simple, html[lang="ko"] .m-simple { display: block; }
+            .trust, .journey, .section { display: none; }   /* 12/12 모든 언어로 넓힘 */
+            .m-simple { display: block; }
         }
         .m-simple { padding: 56px 18px 8px; max-width: 480px; margin: 0 auto; }
         .m-card { background: var(--card); border-radius: 24px; box-shadow: var(--shadow-card); padding: 26px 20px 20px; margin-bottom: 18px; overflow: hidden; }
@@ -657,7 +656,7 @@
                 <div class="phone-screen">
                     <div class="phone-notch"></div>
                     <!-- 실사 얼굴 + 앱 윤곽 오버레이(틸 턱선·노랑 하악각·주황 턱끝·흰/마젠타 캘리퍼) 합성 -->
-                    <img class="screen-photo" id="heroPhoto" fetchpriority="high" src="../assets/hero-face.jpg" alt="หน้าจอวิเคราะห์ใบหน้าของ Renka แสดงจุด 3D และค่าการวัดเป็นมิลลิเมตร">
+                    <img class="screen-photo" id="heroPhoto" fetchpriority="high" src="../assets/hero-face-th.jpg" alt="렌카 얼굴 분석 화면: 3D 랜드마크와 mm 실측 오버레이 예시">
                     <svg class="scan-face" viewBox="0 0 200 420" aria-hidden="true">
                         <defs>
                             <linearGradient id="meshg" x1="0" y1="0" x2="1" y2="1">
@@ -709,13 +708,36 @@
                 <span class="v">82</span>
             </div>
             <div class="chip c3">
-                <span class="k"><span lang="th">อาการบวม</span></span>
-                <span class="v">3 <small style="font-size:11px;font-weight:700;color:#59A24E;">Low</small></span>
+                <span class="k"><span lang="th">หน้าบวม</span></span>
+                <span class="v">3 <small style="font-size:11px;font-weight:700;color:#59A24E;"><span lang="th">ต่ำ</span></small></span>
             </div>
             <!-- 12/11: 점수 카드·수치 줄은 메쉬 스캔과 함께 나타났다 사라진다(renka-motion.js). 스크립트가 늦거나 실패해도 3.5초 뒤엔 그대로 보인다 -->
             <script>(function(){var h=document.currentScript.parentNode;if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('cine-wait');setTimeout(function(){h.classList.remove('cine-wait');},3500);})();</script>
         </div>
     </header>
+    <!-- ══ 다른 언어 모바일 간단 소개 (2026-12-12) — 한국어·일본어와 같은 구성. 사진은 앱 실제 화면(각 언어, 언어별 예시 모델) ══ -->
+    <section class="m-simple" aria-label="สิ่งที่ทำได้ด้วย Renka">
+        <div class="m-card">
+            <h2>รู้ไหมว่าใบหน้าเรา<br>มีขนาดเท่าไหร่?</h2>
+            <p>ใช้กล้องหน้าวัดใบหน้าแบบ 3D ดูพื้นที่ใบหน้าเป็น cm² และความยาวกับความกว้างเป็น cm</p>
+            <img src="../assets/th/m_report.jpg" alt="ส่วนวิเคราะห์ขนาดใบหน้าในรายงาน" width="720" height="880" loading="lazy" decoding="async">
+        </div>
+        <div class="m-card">
+            <h2>สัดส่วนใบหน้า 3 ส่วน<br>และวันนี้หน้าบวมแค่ไหน</h2>
+            <p>ดูสัดส่วนใบหน้า 3 ส่วน และดูว่าแต่ละจุดบวมแค่ไหนเมื่อเทียบกับวันปกติ</p>
+            <div class="m-pair">
+                <img src="../assets/th/m_thirds.jpg" alt="หน้าจอแสดงสัดส่วนสามส่วนของใบหน้า" width="720" height="730" loading="lazy" decoding="async">
+                <img src="../assets/th/m_swell.jpg" alt="หน้าจอแสดงความบวมแต่ละจุดเทียบกับวันปกติ" width="720" height="676" loading="lazy" decoding="async">
+            </div>
+        </div>
+        <div class="m-card">
+            <h2>ลองทรงผมใหม่<br>ก่อนเข้าร้านทำผม</h2>
+            <p>ทรงบ็อบ ลอนคลาย หรือเลเยอร์ยาว ให้ AI ช่วยดูว่าแต่ละทรงอยู่บนหน้าเราแล้วเป็นยังไง</p>
+            <img src="../assets/th/m_hair.jpg" alt="ผลลองทรงผมด้วย AI สามแบบ" width="924" height="300" loading="lazy" decoding="async">
+            <div class="m-note">*ภาพที่สร้างด้วย AI</div>
+        </div>
+        <p class="m-privacy">การวัด 3D ทำบนมือถือของคุณทั้งหมด<br>รูปจะส่งไปที่เซิร์ฟเวอร์เฉพาะตอนที่คุณใช้ฟีเจอร์ AI และกดยินยอมแล้วเท่านั้น</p>
+    </section>
     <!-- ══ Trust strip ══ -->
     <div class="trust reveal">
         <div class="trust-inner">
@@ -749,7 +771,7 @@
         <div class="journey-wrap">
             <div class="journey-stage">
                 <div class="stage" data-step="0">
-                    <img id="journeyPhoto" src="../assets/hero-face.jpg" alt="" loading="lazy" decoding="async">
+                    <img id="journeyPhoto" src="../assets/hero-face-th.jpg" alt="" loading="lazy" decoding="async">
                     <div class="stage-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                     <div class="stage-cap"><span lang="th">ใบหน้าตัวอย่าง · ตัวอย่างบนเว็บ</span></div>
                 </div>
@@ -1126,20 +1148,17 @@
             document.body.className = 'lang-' + lang;
             document.documentElement.setAttribute('lang', lang);
 
-            // 영어권 히어로는 백인 모델로 스왑 + 얼굴 랜드마크에 맞춰 오버레이 보정
+            // 언어마다 전용 모델(12/12 전 언어). 사진은 모두 눈 위치를 같게 맞춰 두어 오버레이 보정이 필요 없다
+            var FACE_FILE = { 'en': 'en', 'ko': 'ko', 'ja': 'ja', 'zh-CN': 'zhcn', 'zh-TW': 'zhtw', 'es': 'es', 'id': 'id', 'th': 'th' };
+            var heroSrc = FACE_FILE[lang] ? '../assets/hero-face-' + FACE_FILE[lang] + '.jpg' : '../assets/hero-face.jpg';
             var hero = document.getElementById('heroPhoto');
             var overlay = document.getElementById('faceOverlay');
             if (hero && overlay) {
-                if (lang === 'en') {
-                    hero.src = '../assets/hero-face-en.jpg';
-                    overlay.setAttribute('transform', 'translate(7,16) scale(0.93,1)');
-                } else {
-                    hero.src = (lang === 'ja' || lang === 'ko') ? '../assets/hero-face-' + lang + '.jpg' : '../assets/hero-face.jpg';
-                    overlay.removeAttribute('transform');
-                }
+                hero.src = heroSrc;
+                overlay.removeAttribute('transform');
             }
             var journeyPhoto = document.getElementById('journeyPhoto');
-            if (journeyPhoto) journeyPhoto.src = (lang === 'en' || lang === 'ja' || lang === 'ko') ? '../assets/hero-face-' + lang + '.jpg' : '../assets/hero-face.jpg';
+            if (journeyPhoto) journeyPhoto.src = heroSrc;
             var simPhoto = document.getElementById('simPhoto');
             var simOverlay = document.getElementById('simOverlay');
             if (simPhoto && simOverlay) {

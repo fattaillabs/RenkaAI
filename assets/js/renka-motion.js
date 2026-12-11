@@ -51,7 +51,7 @@
       f.box = { x0: minx, x1: maxx, y0: miny, y1: maxy };
     });
   }
-  function faceKeyFor(img) { var m = /hero-face-(en|ja|ko)\.jpg/.exec(img.currentSrc || img.src); return m ? m[1] : 'asia'; }
+  function faceKeyFor(img) { var m = /hero-face-(en|ja|ko|zhcn|zhtw|es|id|th)\.jpg/.exec(img.currentSrc || img.src); return m ? m[1] : 'asia'; }
 
   // ── 공용: 캔버스 크기 맞추기, 화면에 보일 때만 돌리기 ──────────────
   function fit(canvas) {

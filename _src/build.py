@@ -25,6 +25,7 @@ BASE = "https://fattaillabs.com/RenkaAI/"
 LANG_ORDER = ["en", "ko", "ja", "zh-CN", "zh-TW", "es", "id", "th"]
 # 로케일 페이지의 상대 경로 접두어. LANG_HOME 은 페이지 위치 기준.
 DIRS = {"en": "", "ko": "ko/", "ja": "ja/", "zh-CN": "zh-cn/", "zh-TW": "zh-tw/", "es": "es/", "id": "id/", "th": "th/"}
+FACE_FILE = {"en": "en", "ko": "ko", "ja": "ja", "zh-CN": "zhcn", "zh-TW": "zhtw", "es": "es", "id": "id", "th": "th"}  # assets/hero-face-<값>.jpg, 메쉬 키와 같다
 
 
 def strip_other_langs(body, keep):
@@ -102,13 +103,11 @@ def build(lang, cfg, master):
     s = s.replace("var PAGE_LANG = 'en';", "var PAGE_LANG = '%s';" % lang, 1)
 
     # ── 히어로 사진: JS 없이도 로케일에 맞는 모델이 보이게 ──
+    # 11/29 ja·ko, 12/12 전 로케일 전용 모델(히어로 + 스캔 여정). 이 시점엔 이미 상대 경로 접두어(../)가 붙어 있다
+    s, n = re.subn(r'src="((?:\.\./)?)assets/hero-face\.jpg"', r'src="\1assets/hero-face-%s.jpg"' % FACE_FILE[lang], s)
+    assert n == 2, "hero-face src not found (%d)" % n
     if lang == "en":
-        s = s.replace('src="assets/hero-face.jpg"', 'src="assets/hero-face-en.jpg"')   # 히어로 + 스캔 여정 무대
         s = s.replace('src="assets/face-male.jpg"', 'src="assets/face-male-en.jpg"', 1)
-    elif lang in ("ja", "ko"):
-        # 11/29 로케일 전용 모델(히어로 + 스캔 여정). 이 시점엔 이미 상대 경로 접두어(../)가 붙어 있다
-        s, n = re.subn(r'src="((?:\.\./)?)assets/hero-face\.jpg"', r'src="\1assets/hero-face-%s.jpg"' % lang, s)
-        assert n == 2, "hero-face src not found (%d)" % n
     ALT = {  # (히어로, 시뮬레이터) — 원본 alt 는 한국어 고정이라 로케일마다 바꾼다(12/05 SEO 점검)
         "en": ("Renka face analysis screen with 3D landmarks and millimeter measurements", "Renka beauty simulator before and after example"),
         "th": ("หน้าจอวิเคราะห์ใบหน้าของ Renka แสดงจุด 3D และค่าการวัดเป็นมิลลิเมตร", "ตัวอย่างก่อนและหลังจากเครื่องจำลองความงามของ Renka"),
