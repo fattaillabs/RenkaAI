@@ -424,7 +424,8 @@
     bar.addEventListener('click', function (e) {
       var btn = e.target.closest('.lang-btn');
       if (!btn || !btn.classList.contains('active')) return;
-      if (matchMedia('(max-width: 560px)').matches) { e.stopPropagation(); bar.classList.toggle('open'); }
+      // 12/05 부터 국기가 진짜 링크(href)라 기본 동작을 막지 않으면 지금 언어 주소로 다시 불러와 목록이 바로 닫힌다
+      if (matchMedia('(max-width: 560px)').matches) { e.preventDefault(); e.stopPropagation(); bar.classList.toggle('open'); }
     }, true);
     document.addEventListener('click', function (e) { if (!bar.contains(e.target)) bar.classList.remove('open'); });
   }

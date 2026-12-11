@@ -235,6 +235,8 @@
         @media (max-width: 900px) { .hero .sub { margin-left: auto; margin-right: auto; } }
 
         .hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        /* 위 '다운로드' 버튼(#download)으로 내려올 때 배지가 붙박이 메뉴줄 뒤에 숨지 않게 */
+        #download { scroll-margin-top: 96px; }
         @media (max-width: 900px) { .hero-ctas { justify-content: center; } }
         .store-badge { display: inline-block; transition: transform 0.25s ease, filter 0.25s ease; }
         .store-badge img { height: 56px; display: block; }
