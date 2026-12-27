@@ -1,0 +1,287 @@
+{
+ "v": 1,
+ "updated": "2026-12-27",
+ "collected": "2026-12",
+ "kr": {
+  "niacinamide": [
+   {
+    "id": "A000000225217",
+    "brand": "더마팩토리",
+    "name": "나이아신아마이드 20% 세럼 30ml",
+    "rating": 4.8,
+    "price": "1만 원 미만",
+    "link": "https://oy.run/LBfI8ESVylRLem",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000225217.webp"
+   },
+   {
+    "id": "A000000226201",
+    "brand": "아누아",
+    "name": "TXA 나이아신 흔적 세럼 30ml",
+    "rating": 4.8,
+    "price": "2만 원대",
+    "link": "https://oy.run/yhtf3GsMDh4aGk",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000226201.webp"
+   }
+  ],
+  "vitaminC": [
+   {
+    "id": "A000000235051",
+    "brand": "코스알엑스",
+    "name": "더 비타민C 23 세럼 20g",
+    "rating": 4.7,
+    "price": "2만 원대",
+    "link": "https://oy.run/Fo85c3ZVBVNq0d",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000235051.webp"
+   }
+  ],
+  "vitaminCDerivative": [],
+  "salicylic": [
+   {
+    "id": "A000000245794",
+    "brand": "폴라초이스",
+    "name": "바하 리퀴드 엑스폴리언트 118ml",
+    "rating": 4.8,
+    "price": "3만 원대",
+    "link": "https://oy.run/Th7dXQg6bDjRNC",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000245794.webp"
+   }
+  ],
+  "aha": [
+   {
+    "id": "A000000223625",
+    "brand": "디오디너리",
+    "name": "글리코릭 애시드 7% 토너 240ml",
+    "rating": 4.7,
+    "price": "1만 원대",
+    "link": "https://oy.run/RBz6ZxtO1vTOz0",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000223625.webp"
+   }
+  ],
+  "pha": [],
+  "retinol": [
+   {
+    "id": "A000000149966",
+    "brand": "디오디너리",
+    "name": "레티놀 0.5% 인 스쿠알란 30ml",
+    "rating": 4.7,
+    "price": "1만 원대",
+    "link": "https://oy.run/3MHp8TRxnShDn3",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000149966.webp"
+   },
+   {
+    "id": "A000000268161",
+    "brand": "아이오페",
+    "name": "레티젝션 세럼 20ml",
+    "rating": 4.8,
+    "price": "2만 원대",
+    "link": "https://oy.run/H729iG3PpiQPFp",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000268161.webp"
+   }
+  ],
+  "tranexamic": [
+   {
+    "id": "A000000253592",
+    "brand": "셀리맥스",
+    "name": "트라넥삼산 잡티 크림 35ml",
+    "rating": 4.8,
+    "price": "2만 원대",
+    "link": "https://oy.run/CQgCRH88aceBXS",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000253592.webp"
+   },
+   {
+    "id": "A000000226201",
+    "brand": "아누아",
+    "name": "TXA 나이아신 흔적 세럼 30ml",
+    "rating": 4.8,
+    "price": "2만 원대",
+    "link": "https://oy.run/yhtf3GsMDh4aGk",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000226201.webp"
+   }
+  ],
+  "panthenol": [
+   {
+    "id": "A000000174316",
+    "brand": "라로슈포제",
+    "name": "시카플라스트 밤 B5+ 40ml",
+    "rating": 4.8,
+    "price": "2만 원대",
+    "link": "https://oy.run/09oqNXkFscdYeQ",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000174316.webp"
+   }
+  ],
+  "centella": [
+   {
+    "id": "A000000200646",
+    "brand": "브링그린",
+    "name": "징크테카 트러블 세럼",
+    "rating": 4.7,
+    "price": "2만 원대",
+    "link": "https://oy.run/OVhaj61bsu7OFT",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000200646.webp"
+   },
+   {
+    "id": "A000000174316",
+    "brand": "라로슈포제",
+    "name": "시카플라스트 밤 B5+ 40ml",
+    "rating": 4.8,
+    "price": "2만 원대",
+    "link": "https://oy.run/09oqNXkFscdYeQ",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000174316.webp"
+   }
+  ],
+  "caffeine": [],
+  "ceramide": [
+   {
+    "id": "A000001004778",
+    "brand": "에스트라",
+    "name": "아토베리어365 크림 80ml",
+    "rating": 4.9,
+    "price": "2만 원대",
+    "link": "https://oy.run/v0Wy6MAUE3Mw3o",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000001004778.webp"
+   }
+  ],
+  "sunscreen": [
+   {
+    "id": "A000000180162",
+    "brand": "닥터지",
+    "name": "그린 마일드 업 선 플러스 50ml",
+    "rating": 4.8,
+    "price": "2만 원대",
+    "link": "https://oy.run/5UbEHfOZwz5Lp9",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000180162.webp"
+   },
+   {
+    "id": "A000000206826",
+    "brand": "에스트라",
+    "name": "더마UV365 장벽수분 무기자차 선크림",
+    "rating": 4.8,
+    "price": "2만 원대",
+    "link": "https://oy.run/COuw4AwWkADKGd",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000206826.webp"
+   }
+  ]
+ },
+ "global": {
+  "niacinamide": [
+   {
+    "id": "A000000225217",
+    "brand": "DERMA FACTORY",
+    "name": "Niacinamide 20% Serum 30ml",
+    "rating": 4.7,
+    "price": "US$7",
+    "link": "https://global.oliveyoung.com/if/rd?su=UZ6M96S6",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000225217.webp"
+   },
+   {
+    "id": "A000000226201",
+    "brand": "Anua",
+    "name": "Niacinamide 10 TXA 4 Dark Spot Serum 30ml",
+    "rating": 4.7,
+    "price": "US$40",
+    "link": "https://global.oliveyoung.com/if/rd?su=IAQGR9PF",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000226201.webp"
+   }
+  ],
+  "vitaminC": [
+   {
+    "id": "A000000235051",
+    "brand": "COSRX",
+    "name": "The Vitamin C 23 Serum 20g",
+    "rating": 4.7,
+    "price": "US$29",
+    "link": "https://global.oliveyoung.com/if/rd?su=0GY3DC92",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000235051.webp"
+   }
+  ],
+  "vitaminCDerivative": [],
+  "salicylic": [],
+  "aha": [
+   {
+    "id": "A000000223625",
+    "brand": "The Ordinary",
+    "name": "Glycolic Acid 7% Exfoliating Toner 240ml",
+    "rating": 4.7,
+    "price": "US$20",
+    "link": "https://global.oliveyoung.com/if/rd?su=6HNJFBXI",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000223625.webp"
+   }
+  ],
+  "pha": [],
+  "retinol": [
+   {
+    "id": "A000000149966",
+    "brand": "The Ordinary",
+    "name": "Retinol 0.5% in Squalane 30ml",
+    "rating": 4.5,
+    "price": "US$17",
+    "link": "https://global.oliveyoung.com/if/rd?su=HX0YF0H2",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000149966.webp"
+   }
+  ],
+  "tranexamic": [
+   {
+    "id": "A000000253592",
+    "brand": "celimax",
+    "name": "Pore + Dark Spot Brightening Cream 35ml",
+    "rating": 4.7,
+    "price": "US$27",
+    "link": "https://global.oliveyoung.com/partner/gate?url=/product/detail?prdtNo=GA260439381&rwardCode=RENKA00&utm_source=influencers",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000253592.webp"
+   },
+   {
+    "id": "A000000226201",
+    "brand": "Anua",
+    "name": "Niacinamide 10 TXA 4 Dark Spot Serum 30ml",
+    "rating": 4.7,
+    "price": "US$40",
+    "link": "https://global.oliveyoung.com/if/rd?su=IAQGR9PF",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000226201.webp"
+   }
+  ],
+  "panthenol": [],
+  "centella": [
+   {
+    "id": "A000000200646",
+    "brand": "BRINGGREEN",
+    "name": "Zinc Teca Trouble Serum",
+    "rating": 4.7,
+    "price": "US$27",
+    "link": "https://global.oliveyoung.com/if/rd?su=ZW9AH9KR",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000200646.webp"
+   }
+  ],
+  "caffeine": [],
+  "ceramide": [
+   {
+    "id": "A000001004778",
+    "brand": "AESTURA",
+    "name": "Atobarrier 365 Cream 80ml",
+    "rating": 4.9,
+    "price": "US$40",
+    "link": "https://global.oliveyoung.com/partner/gate?url=/product/detail?prdtNo=GA240121573&rwardCode=RENKA00&utm_source=influencers",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000001004778.webp"
+   }
+  ],
+  "sunscreen": [
+   {
+    "id": "A000000180162",
+    "brand": "Dr.G",
+    "name": "Green Mild Up Sun+ 50ml Set",
+    "rating": 5,
+    "price": "US$24",
+    "link": "https://global.oliveyoung.com/if/rd?su=7YTZ8UBR",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000180162.webp"
+   },
+   {
+    "id": "A000000206826",
+    "brand": "AESTURA",
+    "name": "Derma UV365 Barrier Hydro Mineral Sunscreen 40ml",
+    "rating": 4.7,
+    "price": "US$37",
+    "link": "https://global.oliveyoung.com/if/rd?su=WM3B38JT",
+    "img": "https://fattaillabs.com/RenkaAI/guide/img/shop/A000000206826.webp"
+   }
+  ]
+ }
+}
