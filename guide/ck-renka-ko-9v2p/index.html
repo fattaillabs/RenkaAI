@@ -22,7 +22,7 @@ ul,ol{margin:12px 0 12px 22px}
 li{margin:6px 0}
 .muted{color:var(--muted);font-size:15px}
 b,strong{font-weight:700}
-a{color:var(--acc)}
+a{color:var(--acc);overflow-wrap:anywhere}
 code{background:var(--band);padding:1px 7px;border-radius:6px;font-size:14px}
 figure{margin:20px 0}
 figure a{display:block}
@@ -182,9 +182,59 @@ Renka는 우리가 임의로 그은 선이 아니라 <b>애플 엔지니어들�
 <h2>새 기능 <span class="muted">(앱을 이미 아는 분께)</span></h2>
 <p class="muted">Renka 를 처음 보신다면 위쪽부터 읽어 주세요. 아래 칸은 눌러서 펼쳐 볼 수 있어요.</p>
 <details class="fold">
-<summary>최근 새로 들어간 것 <span class="muted">(2026년 11월 업데이트)</span></summary>
+<summary>최근 새로 들어간 것 <span class="muted">(2026년 12월 업데이트)</span></summary>
 <div class="fold-body">
-<p class="muted">이번 업데이트에서 새로 들어오거나 크게 바뀐 부분이에요. 새로 다뤄 주시면 가장 반가운 소재입니다.</p>
+<p class="muted">12월에 새로 들어오거나 크게 바뀐 부분이에요. 새로 다뤄 주시면 가장 반가운 소재입니다. 일부는 2.9.0 버전부터 보이니, 앱을 최신 버전으로 업데이트하고 촬영해 주세요.</p>
+
+<h3>피부 확대 분석 <span class="muted">(무료)</span></h3>
+<figure>
+  <a href="screens/24_skin_closeup.png" target="_blank"><img src="screens/24_skin_closeup.png" alt="피부 확대 분석"></a>
+  <figcaption>볼을 크게 확대해 모공과 블랙헤드로 보이는 점을 표시해요 (가상 모델 화면)</figcaption>
+</figure>
+<p>셀카 한 장으로 볼과 코를 크게 확대해 <b>모공·블랙헤드·각질·건조도·번들거림</b>을 따로 보여 줍니다. 결과 아래에는 관리 방법과 도움이 되는 성분이 같이 나와요.
+메뉴 › 「피부 분석·루틴」 › 「피부 확대 분석」으로 들어가요. 앞 카메라에 자동 초점이 있는 폰에서 쓸 수 있어요(아이폰은 14 이후).</p>
+<div class="tip"><b>이걸 다루신다면</b>: 창가 자연광에서 화장을 지우고 찍으면 가장 또렷해요. 촬영 → 확대된 볼 → 표시 켜고 끄기 순서로 보여 주시면 설명 없이도 이해돼요.<br><br>
+<b>부탁</b>: 아직 베타 기능이에요. 피부과 진단처럼 말하지 말고 <b>「관리 참고용」</b>으로 소개해 주세요.</div>
+
+<h3>옆모습 시뮬레이션 · 옆모습 분석</h3>
+<div class="shots">
+  <figure><a href="screens/25_profile_simulator.png" target="_blank"><img src="screens/25_profile_simulator.png" alt="옆모습 시뮬레이션"></a><figcaption>성형 시뮬레이터의 옆모습: 콧대 높이기 60% (가상 모델 화면)</figcaption></figure>
+  <figure><a href="screens/26_profile_analysis.png" target="_blank"><img src="screens/26_profile_analysis.png" alt="옆모습 분석"></a><figcaption>상세 리포트의 「내 옆모습」: 측정한 자리를 사진 위에 선으로 보여 줘요 (샘플 리포트 화면)</figcaption></figure>
+</div>
+<p>옆모습 사진을 한 장 찍으면 성형 시뮬레이터에서 <b>옆모습</b>도 미리 볼 수 있어요. 콧대·코끝·턱끝처럼 정면에서는 잘 안 보이는 변화를 옆선으로 확인합니다.
+화면 위쪽의 「정면 / 옆모습」으로 바꾸고, <b>콧대 높이기·코끝 높이기·돌출입 교정</b>은 무료, 나머지는 Pro예요.
+상세 리포트의 「옆모습 자세히 보기」에서는 옆얼굴 각도와 코 높이 같은 <b>옆모습 지표</b>를 볼 수 있어요.</p>
+<div class="tip"><b>이걸 다루신다면</b>: 옆모습 촬영은 음성 안내를 따라 고개를 돌리면 자동으로 찍혀서, 찍는 장면부터 그림이 돼요. 촬영 → 옆모습 지표 → 옆선 변화로 이어 보여 주시면 자연스럽습니다.<br><br>
+<b>부탁</b>: 정면 시뮬레이터와 같아요. <b>「가상 미리보기」</b>로만 소개해 주시고, 시술을 권하거나 병원 이름을 말하지 말아 주세요.</div>
+
+<h3>헤어 그리기</h3>
+<figure>
+  <a href="screens/27_hair_drawing.png" target="_blank"><img src="screens/27_hair_drawing.png" alt="헤어 그리기"></a>
+  <figcaption>왼쪽처럼 그리면 오른쪽처럼 머리가 만들어져요 (가상 모델 화면)</figcaption>
+</figure>
+<p>내 사진 위에 손가락으로 쓱쓱 그리면 그 모양대로 머리가 만들어져요. 볼륨·컬·잔머리·묶음머리·땋은 머리·똥머리 붓이 있고, 지우개로 덜어 낼 수도 있어요.
+메뉴 › AI 스타일 피팅 › 「헤어 그리기」로 들어가요. <b>AI 헤어·안경 피팅과 합쳐 5번까지 무료</b>이고 그 뒤로는 Pro예요.</p>
+<div class="tip"><b>이걸 다루신다면</b>: 대충 그린 선이 진짜 머리로 바뀌는 순간이 가장 재미있어요. 그리는 손부터 결과까지 끊지 않고 보여 주세요.<br><br>
+<b>참고</b>: 측정은 폰 안에서 끝나지만, AI 피팅과 헤어 그리기는 서버에서 만들어요. 그래서 처음 한 번 사진 보내기 동의를 받습니다.</div>
+
+<h3>그 밖에</h3>
+<ul>
+  <li><b>참고 비용 보기</b>: 시뮬레이터에서 골라 본 시술의 시장 가격 범위를 참고용으로 보여 줘요. 영상에서는 금액을 말하거나 병원과 연결하지 말아 주세요.</li>
+  <li><b>외모 나이</b>: 라이브 필터에서 몇 대로 보이는지 알려 줘요. 재미로 보는 기능이에요.</li>
+  <li><b>내 얼굴 3D로 보기</b>: 분석 완료 화면에서 내 얼굴을 손가락으로 돌려 볼 수 있어요.</li>
+  <li><b>맞춤 시술</b>: 성형 시뮬레이터 맨 앞의 「맞춤」 칸에서 측정 결과에 맞춘 시술을 골라 줘요.</li>
+  <li><b>관련 제품 보기</b>: 피부 분석에 나온 성분이 든 제품을 바로 찾아볼 수 있어요(제휴 링크라는 안내가 앱 안에 있어요).</li>
+  <li><b>기록 그래프</b>: 얼굴 크기·붓기·피부가 어떻게 달라졌는지 더 보기 쉬워졌어요.</li>
+  <li><b>붓기·홍조</b>: 평소 내 얼굴과 비교하는 방식을 다듬었어요.</li>
+</ul>
+
+</div>
+</details>
+
+<details class="fold">
+<summary>11월에 들어간 것 <span class="muted">(2026년 11월 업데이트)</span></summary>
+<div class="fold-body">
+<p class="muted">11월에 새로 들어오거나 크게 바뀐 부분이에요.</p>
 
 <h3>내 피부 관리 루틴 <span class="muted">(무료 · 11월 17일 업데이트)</span></h3>
 <div class="shots">
@@ -256,7 +306,7 @@ Renka는 우리가 임의로 그은 선이 아니라 <b>애플 엔지니어들�
 </details>
 
 <details class="fold">
-<summary>지난달에 들어간 것 <span class="muted">(2026년 10월 업데이트)</span></summary>
+<summary>10월에 들어간 것 <span class="muted">(2026년 10월 업데이트)</span></summary>
 <div class="fold-body">
 
 <h3>AI 헤어·안경 피팅</h3>
@@ -265,7 +315,7 @@ Renka는 우리가 임의로 그은 선이 아니라 <b>애플 엔지니어들�
   <figcaption>헤어(컷·앞머리·펌·컬러)와 안경을 골라 내 사진에 입혀 봐요 — 얼굴형에 맞는 스타일엔 「추천」이 붙어요</figcaption>
 </figure>
 <p>내 사진에 새 헤어스타일과 안경을 AI로 입혀 봅니다. 고르면 몇 초 만에 실사 같은 미리보기가 나와요.
-측정 결과 화면이나 메뉴에서 들어가고, 고르는 데까지는 누구나, 입혀 보기(합성)는 Pro예요.</p>
+측정 결과 화면이나 메뉴에서 들어가고, 고르는 건 누구나 무료이고, 입혀 보기(합성)는 헤어 그리기와 합쳐 5번까지 무료, 그 뒤로는 Pro예요.</p>
 <div class="tip"><b>이걸 다루신다면</b>: 얼굴형 분석 → 「추천」 붙은 스타일 → 입혀 본 결과로 이어지면 측정이 실제로 쓰이는 게 보여요.</div>
 
 <h3>그 밖에</h3>
@@ -282,10 +332,10 @@ Renka는 우리가 임의로 그은 선이 아니라 <b>애플 엔지니어들�
 <div class="key">
   <p>체험 코드로는 <b>Pro 전체</b>가 열려 있습니다. 일반 사용자는 이렇게 보여요:</p>
   <ul>
-    <li><b>측정과 기본 결과, 다이어트캠, 메이크업 컬러 테스트</b> — 무료</li>
-    <li><b>성형 시뮬레이터</b> — 들어가기와 일부 시술(앞트임·다크서클·콧볼축소·중안부·V라인·팔자 필러·미간 보톡스·이마 필러)은 무료, 나머지 시술은 Pro</li>
-    <li><b>AI 헤어·안경 피팅</b> — 스타일 고르기까지 무료, 입혀 보기는 Pro</li>
-    <li><b>상세 리포트</b>(중안부·황금비·붓기 상세, 볼륨 밸런스, 피부 상태 맵·피부 관리 우선순위, 글로우업 팁, 예상 얼굴, 100일 리포트 등 위 스크린샷 대부분) — Pro</li>
+    <li><b>측정과 기본 결과, 다이어트캠, 메이크업 컬러 테스트, 피부 확대 분석</b> — 무료</li>
+    <li><b>성형 시뮬레이터</b> — 들어가기와 일부 시술(앞트임·다크서클·콧볼축소·중안부·V라인·팔자 필러·미간 보톡스·이마 필러·입술 필러·볼 리프팅·기미 토닝·요정귀 필러, 옆모습은 콧대 높이기·코끝 높이기·돌출입 교정)은 무료, 나머지 시술은 Pro</li>
+    <li><b>AI 헤어·안경 피팅, 헤어 그리기</b> — 합쳐서 5번까지 무료, 그 뒤로는 Pro</li>
+    <li><b>상세 리포트</b>(중안부·황금비·붓기 상세, 볼륨 밸런스, 피부 상태 맵·피부 관리 우선순위, 옆모습 분석, 글로우업 팁, 예상 얼굴, 100일 리포트 등 위 스크린샷 대부분) — Pro</li>
     <li><b>내 피부 관리 루틴</b> — 무료 (측정하면 내 결과로 만들어 줘요)</li>
     <li><b>라이브 필터</b> — 매일 무료 횟수가 있고, 그 이상은 Pro</li>
   </ul>
@@ -327,7 +377,7 @@ Renka는 우리가 임의로 그은 선이 아니라 <b>애플 엔지니어들�
   <a href="resources/renka_logo.png" target="_blank"><img src="resources/renka_logo.png" alt="Renka 로고"></a>
 </div>
 <ul>
-  <li><b>소재 한 번에 받기</b>: <a href="renka-kit.zip"><b>renka-kit.zip</b></a> (스크린샷 24장 + 아이콘·로고)</li>
+  <li><b>소재 한 번에 받기</b>: <a href="renka-kit.zip"><b>renka-kit.zip</b></a> (스크린샷 28장 + 아이콘·로고)</li>
   <li><b>라운드 아이콘</b>: <a href="resources/renka_icon_rounded.png" target="_blank">1024</a> ·
       <a href="resources/renka_icon_rounded_512.png" target="_blank">512</a> — 홈 화면 아이콘 모양 그대로라 영상·썸네일에 얹기 좋아요</li>
   <li><b>로고</b>: <a href="resources/renka_logo.png" target="_blank">renka_logo.png</a></li>
@@ -355,7 +405,11 @@ Renka는 우리가 임의로 그은 선이 아니라 <b>애플 엔지니어들�
       <a href="screens/20_skin_routine.png" target="_blank">내 피부 관리 루틴</a> ·
       <a href="screens/21_routine_quiz.png" target="_blank">루틴 질문</a> ·
       <a href="screens/22_makeup_lens.png" target="_blank">컬러렌즈</a> ·
-      <a href="screens/23_lens_closeup.png" target="_blank">컬러렌즈 확대</a>
+      <a href="screens/23_lens_closeup.png" target="_blank">컬러렌즈 확대</a> ·
+      <a href="screens/24_skin_closeup.png" target="_blank">피부 확대 분석</a> ·
+      <a href="screens/25_profile_simulator.png" target="_blank">옆모습 시뮬레이션</a> ·
+      <a href="screens/26_profile_analysis.png" target="_blank">옆모습 분석</a> ·
+      <a href="screens/27_hair_drawing.png" target="_blank">헤어 그리기</a>
       <span class="muted">(본문 이미지도 탭하면 원본이 열려요)</span></li>
   <li><b>공식 이름</b>: App Store 「<b>Renka - 3D 얼굴 분석기</b>」 · 검색은 「Renka」 또는 「렌카」로 나옵니다</li>
   <li><b>App Store</b>: <a href="https://apps.apple.com/kr/app/id6756908316" target="_blank">apps.apple.com/kr/app/id6756908316</a></li>
