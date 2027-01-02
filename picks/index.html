@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- myFaceSize/tools/shopguide/build_picks.py 가 만든다. 직접 고치지 말 것 -->
+<title>K-beauty picks for skin, makeup and hair | Renka</title>
+<meta name="description" content="Skincare, makeup and hair picks from the team behind Renka, sorted by what you want to work on, with short notes on how to choose.">
+<link rel="canonical" href="https://fattaillabs.com/RenkaAI/picks/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Renka">
+<meta property="og:title" content="K-beauty picks for skin, makeup and hair | Renka"><meta property="og:description" content="Skincare, makeup and hair picks from the team behind Renka, sorted by what you want to work on, with short notes on how to choose.">
+<meta property="og:image" content="https://fattaillabs.com/RenkaAI/assets/og.jpg"><meta property="og:url" content="https://fattaillabs.com/RenkaAI/picks/">
+<style>
+:root { --bg:#FBF7F4; --ink:#23312A; --soft:#5D6B61; --green:#3E7F38; --tint:#EAF4E6; --line:rgba(35,49,42,.14); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:20px; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+a { color:inherit; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+.top { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); }
+.top a { text-decoration:none; }
+.logo { display:flex; align-items:center; gap:10px; font:700 20px ui-serif,'New York',Palatino,Georgia,serif; }
+.logo img { width:34px; height:34px; border-radius:9px; }
+.get { font-size:14px; font-weight:600; background:var(--ink); color:#fff; padding:9px 16px; border-radius:999px; }
+header h1 { font:700 clamp(32px,5vw,54px)/1.12 ui-serif,'New York',Palatino,Georgia,serif; letter-spacing:-.5px; max-width:15em; margin:52px 0 18px; text-wrap:balance; }
+header p { max-width:40em; color:var(--soft); font-size:17px; }
+.disc { margin-top:20px; max-width:44em; background:var(--tint); border-radius:12px; padding:12px 16px; font-size:14.5px; color:var(--ink); }
+nav.toc { display:flex; flex-wrap:wrap; gap:8px 22px; margin:34px 0 0; font-size:15px; }
+nav.toc a { color:var(--green); font-weight:600; text-underline-offset:4px; text-decoration-thickness:1px; }
+section { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:12px 56px; padding:48px 0; border-bottom:1px solid var(--line); }
+main { margin-top:12px; }
+.intro h2 { font:700 27px/1.2 ui-serif,'New York',Palatino,Georgia,serif; margin-bottom:12px; text-wrap:balance; }
+.intro p { color:var(--soft); font-size:15.5px; }
+@media (min-width:821px) { .intro { position:sticky; top:24px; align-self:start; } }
+ul { list-style:none; margin-top:-12px; }
+li + li { border-top:1px solid var(--line); }
+li a { display:grid; grid-template-columns:1fr auto; gap:0 20px; padding:15px 0; text-decoration:none; }
+li span { grid-column:1; }
+.brand { font-size:13.5px; color:var(--soft); }
+.name { font-size:17px; font-weight:600; line-height:1.35; }
+.why { font-size:14.5px; color:var(--soft); }
+li .go { grid-column:2; grid-row:1 / span 3; align-self:center; font-size:14px; font-weight:600; color:var(--green); white-space:nowrap; }
+li a:hover .name, li a:hover .go { text-decoration:underline; text-underline-offset:3px; }
+a:focus-visible { outline:3px solid var(--green); outline-offset:3px; border-radius:6px; }
+.app { padding:48px 0; }
+.app h2 { font:700 27px/1.25 ui-serif,'New York',Palatino,Georgia,serif; margin-bottom:10px; }
+.app p { max-width:42em; color:var(--soft); }
+.app .links { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:16px; font-weight:600; color:var(--green); }
+footer { border-top:1px solid var(--line); padding:26px 0 48px; font-size:13.5px; color:var(--soft); }
+footer p + p { margin-top:8px; }
+@media (max-width:820px) { ul { margin-top:0; } section { grid-template-columns:1fr; padding:38px 0; } header h1 { margin-top:36px; } }
+@media (max-width:480px) { .wrap { padding:0 18px; } li a { grid-template-columns:1fr; } li .go { grid-column:1; grid-row:auto; margin-top:5px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="logo" href="../"><img src="../logo.png" alt="">Renka</a><a class="get" href="../#download">Get the app</a></div>
+<header>
+<h1>K-beauty picks, sorted by what you want to work on</h1>
+<p>Renka measures your face and skin on your phone. These are products that fit the routines and looks in our guides, mostly from Korean brands, with a short note on how to choose in each group.</p>
+<p class="disc">As an Amazon Associate I earn from qualifying purchases. The links below are affiliate links. They cost you nothing extra, and no brand paid to be listed.</p>
+<nav class="toc" aria-label="Sections"><a href="#spots">Dark spots and dull tone</a><a href="#texture">Texture and visible pores</a><a href="#barrier">Redness and a dry, tight barrier</a><a href="#sun">Sunscreen</a><a href="#eyes">Tired eyes and puffiness</a><a href="#contour">Contour, highlight and blush</a><a href="#eyemakeup">Eyes, brows and lips</a><a href="#hair">Hair around the face</a></nav>
+</header>
+<main>
+<section id="spots">
+<div class="intro"><h2>Dark spots and dull tone</h2><p>Look for one active at a time. Niacinamide and tranexamic acid layer easily with most routines. Pure vitamin C is stronger and can tingle, so start every other morning and always follow with sunscreen.</p></div>
+<ul><li><a href="https://www.amazon.com/dp/B0CLLV2T1P?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Anua</span><span class="name">Niacinamide 10 + TXA 4 Serum</span><span class="why">Niacinamide and tranexamic acid in one bottle</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0DHKSF81K?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">celimax</span><span class="name">Pore + Dark Spot Brightening Cream</span><span class="why">Tranexamic acid as a cream, if you would rather skip a serum</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0GGGCV238?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">goodal</span><span class="name">Green Tangerine Vitamin C Dark Spot Serum</span><span class="why">Vitamin C with 5% niacinamide</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0FWQGLTQV?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">COSRX</span><span class="name">23% Pure Vitamin C Serum</span><span class="why">High-strength vitamin C for skin that is already used to it</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B09MN7P3RC?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Derma Factory</span><span class="name">Niacinamide 20% Face Serum</span><span class="why">The budget pick, high strength, so go slowly</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0GMZLLTK1?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Dr.Different</span><span class="name">CEQ Anti-Oxidant Serum</span><span class="why">Vitamins C and E together</span><span class="go">See on Amazon</span></a></li></ul>
+</section>
+<section id="texture">
+<div class="intro"><h2>Texture and visible pores</h2><p>Exfoliating acids and retinol both smooth rough skin, and both can irritate. Pick one, use it two or three nights a week, and leave the other for later. Do not use retinol during pregnancy.</p></div>
+<ul><li><a href="https://www.amazon.com/dp/B0GMJQ8QRC?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">COSRX</span><span class="name">OneStep Blemish Pore Clear Toner Pads</span><span class="why">Pre-soaked exfoliating pads, the easiest place to start</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0915K6WD3?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">numbuzin</span><span class="name">No.3 Skin Softening Serum</span><span class="why">Ferments and niacinamide in a watery serum</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B071914GGL?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">The Ordinary</span><span class="name">Glycolic Acid 7% Exfoliating Toner</span><span class="why">A classic AHA toner for evenings</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0789NX2ZV?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">The Ordinary</span><span class="name">Retinol 0.5% in Squalane</span><span class="why">Mid-strength retinol in an oil base</span><span class="go">See on Amazon</span></a></li></ul>
+</section>
+<section id="barrier">
+<div class="intro"><h2>Redness and a dry, tight barrier</h2><p>When skin stings or flakes, take things out before you add anything. A plain moisturizer and sunscreen for two weeks tells you more than a new serum will.</p></div>
+<ul><li><a href="https://www.amazon.com/dp/B09YDCCJBJ?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Aestura</span><span class="name">Atobarrier 365 Cream</span><span class="why">Ceramide cream for dry skin</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0BRRB61K9?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Dr.G</span><span class="name">R.E.D. Blemish Clear Soothing Cream</span><span class="why">A light gel cream for skin that flushes</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B09J9XVFMB?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Zeroid</span><span class="name">Pimprove Red Control Cream</span><span class="why">From a brand known in Korean dermatology clinics</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B07WZ2YTDP?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Torriden</span><span class="name">Dive-In Hyaluronic Acid Serum</span><span class="why">Watery hydration to wear under any cream</span><span class="go">See on Amazon</span></a></li></ul>
+</section>
+<section id="sun">
+<div class="intro"><h2>Sunscreen</h2><p>If you only buy one thing on this page, make it this. Two finger-lengths for the face and neck, every morning. Both picks use zinc oxide.</p></div>
+<ul><li><a href="https://www.amazon.com/dp/B0DK4MXPMD?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Round Lab</span><span class="name">Birch Juice Mild-up UV Lock</span><span class="why">Mineral, fragrance-free, soft satin finish</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0GQXQDM19?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">goodal</span><span class="name">Heartleaf Soothing Zinc 100 Mineral Sunscreen</span><span class="why">Zinc oxide only, made for sensitive skin</span><span class="go">See on Amazon</span></a></li></ul>
+</section>
+<section id="eyes">
+<div class="intro"><h2>Tired eyes and puffiness</h2><p>Morning puffiness usually fades within a few hours. Cool, light pressure from the inner corner outward helps it along. For dark circles, check the cause first: brown tones respond to skincare, hollow shadows respond to concealer.</p></div>
+<ul><li><a href="https://www.amazon.com/dp/B01CVXSPBO?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Abib</span><span class="name">Vegan Collagen Eye Patches</span><span class="why">Hydrogel patches, good straight from the fridge</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0DJV1SCHP?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Eucerin</span><span class="name">Radiant Tone Eye Cream</span><span class="why">For brown-toned dark circles, with Thiamidol</span><span class="go">See on Amazon</span></a></li></ul>
+</section>
+<section id="contour">
+<div class="intro"><h2>Contour, highlight and blush</h2><p>Match contour to the color of your own shadow, not your tan line. Keep highlighter to one spot. Blush placed higher lifts the face, blush placed across the center softens a long one.</p></div>
+<ul><li><a href="https://www.amazon.com/dp/B0GX9QH8CH?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Too Cool For School</span><span class="name">Artclass By Rodin Shading</span><span class="why">Three powders to mix until it matches your shadow</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0BHYQHSZF?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Glint</span><span class="name">Dewy Highlighter stick</span><span class="why">Balm stick for a wet-skin glow</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0D8734T12?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">2aN</span><span class="name">Pure Glass Highlighter</span><span class="why">Powder highlighter in cool and neutral shades</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0F23LBGQ9?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Clio</span><span class="name">Prism Highlighter</span><span class="why">Baked powder, more sparkle</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0C49M3YLP?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">dasique</span><span class="name">Blending Mood Cheek</span><span class="why">Four blush shades in one pan set</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B08CMZ86J1?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">lilybyred</span><span class="name">Luv Beam Cheek Balm</span><span class="why">Cream blush you can tap on with a finger</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0FWJVY86H?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Luna</span><span class="name">Long Lasting Tip Concealer</span><span class="why">Wand concealer for small areas</span><span class="go">See on Amazon</span></a></li></ul>
+</section>
+<section id="eyemakeup">
+<div class="intro"><h2>Eyes, brows and lips</h2><p>Hooded and single lids usually look bigger with a thin line and curled lashes than with more shadow. Brows a shade lighter than your hair keep the face soft.</p></div>
+<ul><li><a href="https://www.amazon.com/dp/B0CVQJYW9D?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Clio</span><span class="name">Sharp So Simple Waterproof Pencil Liner</span><span class="why">2 mm tip for a line that stays thin</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B000FNF5IO?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Shiseido</span><span class="name">Eyelash Curler</span><span class="why">The standard, fits most eye shapes</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0CPYD5CFQ?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Etude</span><span class="name">Curl Fix Mascara</span><span class="why">Waterproof, made to hold a curl</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B08ZM6Y9SF?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Too Cool For School</span><span class="name">Artclass Frottage Pencil</span><span class="why">Often used for aegyo-sal, the soft fold under the eye</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B08RDF5FT1?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">dasique</span><span class="name">Eye Shadow Palette</span><span class="why">Everyday neutrals, many color stories</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0CT2PV3BQ?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Clio</span><span class="name">Pro Eye Palette Air</span><span class="why">Twelve light shades, matte and shimmer</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B0B2NHST2G?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">espoir</span><span class="name">The Brow Balance Pencil</span><span class="why">Soft pencil in natural brow shades</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B092426CYY?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">rom&amp;nd</span><span class="name">Juicy Lasting Tint</span><span class="why">Glossy lip tint, warm and cool shades</span><span class="go">See on Amazon</span></a></li></ul>
+</section>
+<section id="hair">
+<div class="intro"><h2>Hair around the face</h2><p>Volume at the crown and a bend near the cheekbones change face proportions more than most makeup. Use heat on dry hair only.</p></div>
+<ul><li><a href="https://www.amazon.com/dp/B07XP26SWF?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Vodana</span><span class="name">GlamWave Curling Iron, 1.6 inch</span><span class="why">Wide barrel for loose waves</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B08K2P48KK?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Dashu</span><span class="name">Daily Curl Cream</span><span class="why">Defines curls and waves without crunch</span><span class="go">See on Amazon</span></a></li><li><a href="https://www.amazon.com/dp/B09TG5YPXP?tag=renkaai-20" rel="sponsored nofollow noopener" target="_blank"><span class="brand">Unove</span><span class="name">Deep Damage Silk Oil Essence</span><span class="why">Finishing oil for dry ends</span><span class="go">See on Amazon</span></a></li></ul>
+</section>
+<div class="app"><h2>Not sure where to start?</h2><p>Scan your face in Renka to see your face shape, proportions and skin readings, then come back to the group that matches.</p>
+<div class="links"><a href="https://apps.apple.com/app/id6756908316">App Store</a><a href="https://play.google.com/store/apps/details?id=com.fattail.renka">Google Play</a></div></div>
+</main>
+<footer><p>As an Amazon Associate I earn from qualifying purchases. Products and sellers were checked in January 2027 and can change, so check the seller, shade and size before you buy.</p>
+<p>This page is general beauty information, not medical advice. Patch test new products, and see a dermatologist about anything that hurts, spreads or does not heal.</p>
+<p>© 2027 FatTail Labs. <a href="../privacy-policy.html">Privacy Policy</a></p></footer>
+</div>
+</body>
+</html>
